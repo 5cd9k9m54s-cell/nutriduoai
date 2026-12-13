@@ -7,44 +7,34 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              500: '#10b981',
-              600: '#059669'
-            }
-          }
-        }
-      }
+      darkMode: 'class'
     };
   </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen transition-colors duration-200">
-  <div id="app" class="max-w-3xl mx-auto px-4 py-6 space-y-6">
+<body class="min-h-screen transition-colors duration-200 bg-stone-100 text-stone-900">
+  <div id="app" class="max-w-3xl mx-auto px-4 py-5 space-y-5">
     <!-- Cabecera -->
-    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 dark:border-slate-800 pb-4">
+    <header id="header-bar" class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-300 dark:border-slate-800 pb-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xl">
           🥗
         </div>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-xl font-bold tracking-tight">NutriDuo AI</h1>
-            <span id="save-badge" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            <span id="save-badge" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
               Guardado ✓
             </span>
           </div>
-          <p class="text-xs text-slate-400">Registro diario · Kcal, Proteínas y Grasas</p>
+          <p class="text-xs text-stone-500 dark:text-slate-400">Kcal, Proteínas y Grasas · Raul & Elena</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium border border-slate-700">
-          ☀️ / 🌙
+        <button id="theme-toggle" type="button" class="px-3 py-2 rounded-xl text-sm font-medium border transition">
+          <span id="theme-label">☀️ Modo Día</span>
         </button>
-        <button id="open-settings" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium border border-slate-700">
+        <button id="open-settings" type="button" class="px-3 py-2 rounded-xl text-sm font-medium border transition">
           ⚙️ Ajustes
         </button>
       </div>
@@ -52,109 +42,165 @@
 
     <!-- Selector de perfil y fecha -->
     <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div class="flex rounded-2xl bg-slate-900 p-1 border border-slate-800">
-        <button id="tab-Raul" type="button" class="flex-1 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white">
+      <div id="profile-box" class="flex rounded-2xl p-1 border transition">
+        <button id="tab-Raul" type="button" class="flex-1 py-2 rounded-xl text-sm font-semibold transition">
           Raul
         </button>
-        <button id="tab-Elena" type="button" class="flex-1 py-2 rounded-xl text-sm font-semibold text-slate-300">
+        <button id="tab-Elena" type="button" class="flex-1 py-2 rounded-xl text-sm font-semibold transition">
           Elena
         </button>
       </div>
-      <div class="flex items-center gap-2 bg-slate-900 px-3 py-2 rounded-2xl border border-slate-800">
-        <span class="text-xs text-slate-400">Fecha:</span>
+      <div id="date-box" class="flex items-center gap-2 px-3 py-2 rounded-2xl border transition">
+        <span class="text-xs text-stone-500 dark:text-slate-400">Fecha:</span>
         <input id="date-input" type="date" class="bg-transparent text-sm font-medium flex-1 outline-none" />
       </div>
     </section>
 
-    <!-- Resumen de macros -->
+    <!-- Resumen de macros del día -->
     <section class="grid grid-cols-3 gap-3">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs text-slate-400">Calorías</p>
-        <p class="text-xl font-bold mt-1"><span id="sum-kcal">0</span> <span class="text-xs font-normal text-slate-400">/ <span id="goal-kcal">2400</span></span></p>
-        <p id="rem-kcal" class="text-xs text-emerald-400 mt-1">Restan 2400 kcal</p>
+      <div class="card rounded-2xl p-4 border transition">
+        <p class="text-xs text-stone-500 dark:text-slate-400">Calorías</p>
+        <p class="text-xl font-bold mt-1"><span id="sum-kcal">0</span> <span class="text-xs font-normal text-stone-500 dark:text-slate-400">/ <span id="goal-kcal">2400</span></span></p>
+        <p id="rem-kcal" class="text-xs text-emerald-600 dark:text-emerald-400 mt-1">Restan 2400 kcal</p>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs text-slate-400">Proteína</p>
-        <p class="text-xl font-bold mt-1"><span id="sum-pro">0</span>g <span class="text-xs font-normal text-slate-400">/ <span id="goal-pro">160</span>g</span></p>
-        <p id="rem-pro" class="text-xs text-sky-400 mt-1">Restan 160g</p>
+      <div class="card rounded-2xl p-4 border transition">
+        <p class="text-xs text-stone-500 dark:text-slate-400">Proteína</p>
+        <p class="text-xl font-bold mt-1"><span id="sum-pro">0</span>g <span class="text-xs font-normal text-stone-500 dark:text-slate-400">/ <span id="goal-pro">160</span>g</span></p>
+        <p id="rem-pro" class="text-xs text-sky-600 dark:text-sky-400 mt-1">Restan 160g</p>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <p class="text-xs text-slate-400">Grasas</p>
-        <p class="text-xl font-bold mt-1"><span id="sum-fat">0</span>g <span class="text-xs font-normal text-slate-400">/ <span id="goal-fat">80</span>g</span></p>
-        <p id="rem-fat" class="text-xs text-amber-400 mt-1">Restan 80g</p>
+      <div class="card rounded-2xl p-4 border transition">
+        <p class="text-xs text-stone-500 dark:text-slate-400">Grasas</p>
+        <p class="text-xl font-bold mt-1"><span id="sum-fat">0</span>g <span class="text-xs font-normal text-stone-500 dark:text-slate-400">/ <span id="goal-fat">80</span>g</span></p>
+        <p id="rem-fat" class="text-xs text-amber-600 dark:text-amber-400 mt-1">Restan 80g</p>
       </div>
     </section>
 
-    <!-- Analizador con IA (Foto + Texto) -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Analizar comida con IA</h2>
-      <textarea id="meal-prompt" rows="2" placeholder="Ej.: Vaso de leche entera con 3 TostaRica, o plato de lentejas..." class="w-full rounded-xl bg-slate-950 border border-slate-800 p-3 text-sm outline-none focus:border-emerald-500"></textarea>
+    <!-- Analizador con IA (Foto directa + Galería + Texto + Afinar) -->
+    <section class="card rounded-2xl p-4 border space-y-3 transition">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Analizar comida con IA</h2>
+        <div class="flex items-center gap-2">
+          <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25">
+            📷 Hacer foto
+            <input id="camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+          <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold border subcard hover:opacity-90">
+            🖼️ Galería
+            <input id="gallery-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div id="photo-preview-wrap" class="hidden flex items-center gap-3 p-2.5 rounded-xl border subcard">
+        <img id="photo-thumb" src="" alt="Vista previa" class="w-16 h-16 object-cover rounded-lg border border-stone-300 dark:border-slate-700" />
+        <div class="flex-1 min-w-0">
+          <p id="photo-name" class="text-xs font-medium truncate"></p>
+          <button id="clear-photo-btn" type="button" class="text-xs text-rose-500 hover:underline mt-1">Quitar foto</button>
+        </div>
+      </div>
+
+      <textarea id="meal-prompt" rows="2" placeholder="Describe qué has comido o añade detalles de la foto (ej.: vaso de leche con 3 TostaRica, 150g pollo a la plancha...)" class="w-full rounded-xl border subcard p-3 text-sm outline-none focus:border-emerald-500"></textarea>
+
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <input id="meal-photo" type="file" accept="image/*" class="text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700" />
+        <span id="ai-status" class="text-xs text-stone-500 dark:text-slate-400"></span>
         <button id="analyze-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">
           Calcular comida
         </button>
       </div>
-      <div id="ai-status" class="text-xs text-slate-400"></div>
-      <div id="ai-preview" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
-        <div class="flex items-center justify-between">
-          <input id="preview-name" type="text" class="bg-transparent font-semibold text-sm outline-none flex-1" />
-          <button id="save-as-fixed-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400">
-            + Guardar como plato fijo
+
+      <!-- Resultado editable + Afinar + Guardar como plato fijo -->
+      <div id="ai-preview" class="hidden rounded-xl border subcard p-3 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <input id="preview-name" type="text" class="bg-transparent font-semibold text-sm outline-none flex-1 min-w-[160px]" />
+          <button id="save-as-fixed-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-medium">
+            + Guardar en cajón
           </button>
         </div>
+
         <div class="grid grid-cols-3 gap-2 text-xs">
           <label class="space-y-1">
-            <span class="text-slate-400">Kcal</span>
-            <input id="preview-kcal" type="number" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5" />
+            <span class="text-stone-500 dark:text-slate-400">Kcal</span>
+            <input id="preview-kcal" type="number" class="w-full rounded-lg border card px-2 py-1.5" />
           </label>
           <label class="space-y-1">
-            <span class="text-slate-400">Proteína (g)</span>
-            <input id="preview-pro" type="number" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5" />
+            <span class="text-stone-500 dark:text-slate-400">Proteína (g)</span>
+            <input id="preview-pro" type="number" class="w-full rounded-lg border card px-2 py-1.5" />
           </label>
           <label class="space-y-1">
-            <span class="text-slate-400">Grasas (g)</span>
-            <input id="preview-fat" type="number" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5" />
+            <span class="text-stone-500 dark:text-slate-400">Grasas (g)</span>
+            <input id="preview-fat" type="number" class="w-full rounded-lg border card px-2 py-1.5" />
           </label>
         </div>
+
+        <!-- Modo Afinar -->
+        <div class="pt-2 border-t border-stone-200 dark:border-slate-800 space-y-2">
+          <p class="text-xs font-medium text-stone-500 dark:text-slate-400">Afinar con IA (ej.: "era desnatada", "pesaba unos 200g", "llevaba aceite"):</p>
+          <div class="flex gap-2">
+            <input id="refine-input" type="text" placeholder="Escribe un matiz para recalcular..." class="flex-1 rounded-lg border card px-3 py-1.5 text-xs outline-none focus:border-emerald-500" />
+            <button id="refine-btn" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+              Afinar
+            </button>
+          </div>
+        </div>
+
         <div class="flex justify-end gap-2 pt-1">
-          <button id="add-preview-btn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
+          <button id="add-preview-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
             Añadir al día
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Platos fijos -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Platos fijos</h2>
-        <button id="toggle-fixed-form" type="button" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium">
-          + Nuevo plato
+    <!-- Platos fijos agrupados por cajones -->
+    <section class="card rounded-2xl p-4 border space-y-3 transition">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Platos fijos por cajones</h2>
+          <p class="text-xs text-stone-500 dark:text-slate-400">Organiza tus recetas en cajones como Desayuno, Comidas, Cenas...</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="toggle-drawer-form" type="button" class="text-xs px-3 py-1.5 rounded-xl border subcard font-medium hover:opacity-90">
+            + Nuevo cajón
+          </button>
+          <button id="toggle-fixed-form" type="button" class="text-xs px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">
+            + Nuevo plato
+          </button>
+        </div>
+      </div>
+
+      <!-- Crear cajón -->
+      <div id="drawer-form" class="hidden rounded-xl border subcard p-3 flex flex-wrap gap-2 items-center">
+        <input id="new-drawer-name" type="text" placeholder="Nombre del cajón (ej.: Desayuno, Comidas, Cenas, Snacks)" class="flex-1 min-w-[180px] rounded-lg border card px-3 py-2 text-sm outline-none focus:border-emerald-500" />
+        <button id="create-drawer-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
+          Crear cajón
         </button>
       </div>
 
-      <div id="fixed-form" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
-        <input id="fixed-name" type="text" placeholder="Nombre del plato (ej.: Lentejas caseras)" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-sm outline-none" />
-        <textarea id="fixed-ingredients" rows="2" placeholder="Ingredientes con cantidades (ej.: lentejas, 50 ml tomate frito, pimiento verde, 2 zanahorias, 1 cucharada sopera de aceite)" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-sm outline-none"></textarea>
+      <!-- Crear plato dentro de un cajón -->
+      <div id="fixed-form" class="hidden rounded-xl border subcard p-3 space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="fixed-name" type="text" placeholder="Nombre del plato (ej.: Lentejas caseras)" class="rounded-lg border card px-3 py-2 text-sm outline-none focus:border-emerald-500" />
+          <select id="fixed-drawer-select" class="rounded-lg border card px-3 py-2 text-sm outline-none focus:border-emerald-500"></select>
+        </div>
+        <textarea id="fixed-ingredients" rows="2" placeholder="Ingredientes con cantidades (ej.: lentejas, 50 ml tomate frito, pimiento verde, 2 zanahorias, cucharada sopera de aceite)" class="w-full rounded-lg border card px-3 py-2 text-sm outline-none focus:border-emerald-500"></textarea>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <button id="calc-fixed-ai-btn" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
             ✨ Calcular con IA
           </button>
-          <span id="fixed-ai-msg" class="text-xs text-slate-400"></span>
+          <span id="fixed-ai-msg" class="text-xs text-stone-500 dark:text-slate-400"></span>
         </div>
-        <div class="grid grid-cols-3 gap-2 text-xs pt-1">
+        <div class="grid grid-cols-3 gap-2 text-xs">
           <label class="space-y-1">
-            <span class="text-slate-400">Kcal</span>
-            <input id="fixed-kcal" type="number" placeholder="0" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5" />
+            <span class="text-stone-500 dark:text-slate-400">Kcal</span>
+            <input id="fixed-kcal" type="number" placeholder="0" class="w-full rounded-lg border card px-2 py-1.5" />
           </label>
           <label class="space-y-1">
-            <span class="text-slate-400">Proteína (g)</span>
-            <input id="fixed-pro" type="number" placeholder="0" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5" />
+            <span class="text-stone-500 dark:text-slate-400">Proteína (g)</span>
+            <input id="fixed-pro" type="number" placeholder="0" class="w-full rounded-lg border card px-2 py-1.5" />
           </label>
           <label class="space-y-1">
-            <span class="text-slate-400">Grasas (g)</span>
-            <input id="fixed-fat" type="number" placeholder="0" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5" />
+            <span class="text-stone-500 dark:text-slate-400">Grasas (g)</span>
+            <input id="fixed-fat" type="number" placeholder="0" class="w-full rounded-lg border card px-2 py-1.5" />
           </label>
         </div>
         <div class="flex justify-end pt-1">
@@ -164,37 +210,80 @@
         </div>
       </div>
 
-      <div id="fixed-list" class="flex flex-wrap gap-2"></div>
+      <!-- Filtro rápido de cajón + lista de cajones -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-xs text-stone-500 dark:text-slate-400">Ver cajón:</span>
+        <div id="drawer-filter-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="drawers-container" class="space-y-3"></div>
     </section>
 
-    <!-- Comidas del día -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Comidas registradas</h2>
+    <!-- Comidas registradas del día -->
+    <section class="card rounded-2xl p-4 border space-y-3 transition">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Comidas del día</h2>
       <div id="meals-list" class="space-y-2"></div>
+    </section>
+
+    <!-- Dashboard Mensual -->
+    <section class="card rounded-2xl p-4 border space-y-3 transition">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Dashboard Mensual</h2>
+          <p id="month-label" class="text-xs text-stone-500 dark:text-slate-400"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prev-month-btn" type="button" class="px-2.5 py-1 rounded-lg border subcard text-xs font-medium">◀</button>
+          <button id="next-month-btn" type="button" class="px-2.5 py-1 rounded-lg border subcard text-xs font-medium">▶</button>
+          <button id="clear-demo-btn" type="button" class="px-2.5 py-1 rounded-lg border subcard text-xs text-rose-500 hover:underline">
+            Limpiar mes
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-xl border subcard p-2.5">
+          <p class="text-[11px] text-stone-500 dark:text-slate-400">Días con registro</p>
+          <p id="month-days-count" class="text-base font-bold mt-0.5">0</p>
+        </div>
+        <div class="rounded-xl border subcard p-2.5">
+          <p class="text-[11px] text-stone-500 dark:text-slate-400">Media Kcal / día</p>
+          <p id="month-avg-kcal" class="text-base font-bold mt-0.5">0</p>
+        </div>
+        <div class="rounded-xl border subcard p-2.5">
+          <p class="text-[11px] text-stone-500 dark:text-slate-400">Media Proteína</p>
+          <p id="month-avg-pro" class="text-base font-bold mt-0.5">0g</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-7 gap-1 text-center text-[11px] text-stone-500 dark:text-slate-400 pt-1">
+        <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+      <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
     </section>
   </div>
 
   <!-- Modal Ajustes -->
-  <div id="settings-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+  <div id="settings-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="card border rounded-2xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto transition">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold">Ajustes y Copia de Seguridad</h3>
-        <button id="close-settings" type="button" class="text-slate-400 hover:text-white text-xl leading-none">✕</button>
+        <button id="close-settings" type="button" class="text-stone-500 dark:text-slate-400 hover:opacity-80 text-xl leading-none">✕</button>
       </div>
 
       <!-- API Key -->
-      <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2.5">
+      <div class="rounded-xl border subcard p-3 space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">API Key de Gemini</span>
-          <span id="key-status-badge" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Sin clave</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">API Key de Gemini</span>
+          <span id="key-status-badge" class="text-xs px-2 py-0.5 rounded-full">Sin clave</span>
         </div>
-        <p class="text-xs text-slate-400">Acepta cualquier formato (como AQ... o AIza...). Se guarda en localStorage de este dispositivo.</p>
-        <input id="api-key-input" type="password" placeholder="Pega aquí tu clave..." class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-mono outline-none focus:border-emerald-500" />
+        <p class="text-xs text-stone-500 dark:text-slate-400">Se guarda en localStorage de este dispositivo.</p>
+        <input id="api-key-input" type="password" placeholder="Pega aquí tu clave..." class="w-full rounded-lg border card px-3 py-2 text-xs font-mono outline-none focus:border-emerald-500" />
         <div class="flex items-center justify-between gap-2">
-          <button id="test-key-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium">
+          <button id="test-key-btn" type="button" class="px-3 py-1.5 rounded-lg border card text-xs font-medium hover:opacity-90">
             Probar conexión
           </button>
-          <button id="clear-key-btn" type="button" class="text-xs text-rose-400 hover:underline">
+          <button id="clear-key-btn" type="button" class="text-xs text-rose-500 hover:underline">
             Borrar clave
           </button>
         </div>
@@ -202,32 +291,32 @@
       </div>
 
       <!-- Objetivos -->
-      <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2.5">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Objetivos diarios · <span id="settings-profile-label">Raul</span></span>
+      <div class="rounded-xl border subcard p-3 space-y-2.5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400 block">Objetivos diarios · <span id="settings-profile-label">Raul</span></span>
         <div class="grid grid-cols-3 gap-2 text-xs">
           <label class="space-y-1">
-            <span class="text-slate-400">Kcal</span>
-            <input id="goal-kcal-input" type="number" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5" />
+            <span class="text-stone-500 dark:text-slate-400">Kcal</span>
+            <input id="goal-kcal-input" type="number" class="w-full rounded-lg border card px-2 py-1.5" />
           </label>
           <label class="space-y-1">
-            <span class="text-slate-400">Proteína (g)</span>
-            <input id="goal-pro-input" type="number" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5" />
+            <span class="text-stone-500 dark:text-slate-400">Proteína (g)</span>
+            <input id="goal-pro-input" type="number" class="w-full rounded-lg border card px-2 py-1.5" />
           </label>
           <label class="space-y-1">
-            <span class="text-slate-400">Grasas (g)</span>
-            <input id="goal-fat-input" type="number" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5" />
+            <span class="text-stone-500 dark:text-slate-400">Grasas (g)</span>
+            <input id="goal-fat-input" type="number" class="w-full rounded-lg border card px-2 py-1.5" />
           </label>
         </div>
       </div>
 
       <!-- JSON -->
-      <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Copia de seguridad (JSON)</span>
+      <div class="rounded-xl border subcard p-3 space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400 block">Copia de seguridad (JSON)</span>
         <div class="flex gap-2">
-          <button id="export-json-btn" type="button" class="flex-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium">
+          <button id="export-json-btn" type="button" class="flex-1 py-2 rounded-lg border card text-xs font-medium hover:opacity-90">
             Exportar JSON
           </button>
-          <label class="flex-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-center cursor-pointer">
+          <label class="flex-1 py-2 rounded-lg border card text-xs font-medium text-center cursor-pointer hover:opacity-90">
             Importar JSON
             <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
           </label>
@@ -242,29 +331,81 @@
 
   <script>
     const MODEL_ID = 'gemini-3.5-flash-lite';
-    const STORAGE_KEY = 'nutriduo_data_v4';
+    const STORAGE_KEY = 'nutriduo_data_v5';
     const KEY_STORAGE = 'nutriduo_gemini_api_key';
 
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
-    const defaultState = () => ({
-      activeProfile: 'Raul',
-      date: todayStr(),
-      darkMode: true,
-      profiles: {
-        Raul: { goals: { kcal: 2400, pro: 160, fat: 80 }, fixedDishes: [], mealsByDate: {} },
-        Elena: { goals: { kcal: 1900, pro: 130, fat: 65 }, fixedDishes: [], mealsByDate: {} }
-      }
+    const defaultProfileData = (kcal, pro, fat) => ({
+      goals: { kcal, pro, fat },
+      drawers: ['Desayuno', 'Comidas', 'Cenas', 'Snacks'],
+      fixedDishes: [],
+      mealsByDate: {}
     });
 
+    const defaultState = () => {
+      const now = new Date();
+      return {
+        activeProfile: 'Raul',
+        date: todayStr(),
+        viewYear: now.getFullYear(),
+        viewMonth: now.getMonth(),
+        selectedDrawer: 'ALL',
+        darkMode: false,
+        profiles: {
+          Raul: defaultProfileData(2400, 160, 80),
+          Elena: defaultProfileData(1900, 130, 65)
+        }
+      };
+    };
+
     let state = loadState();
+    let attachedPhoto = null;
+    let lastAiContext = '';
+
+    function normalizeProfile(rawP, fallback) {
+      const p = rawP || {};
+      const drawers = Array.isArray(p.drawers) && p.drawers.length
+        ? p.drawers
+        : ['Desayuno', 'Comidas', 'Cenas', 'Snacks'];
+      const fixedDishes = Array.isArray(p.fixedDishes)
+        ? p.fixedDishes.map(d => ({
+            name: d.name || 'Plato',
+            drawer: drawers.includes(d.drawer) ? d.drawer : drawers[0],
+            kcal: Number(d.kcal) || 0,
+            pro: Number(d.pro) || 0,
+            fat: Number(d.fat) || 0
+          }))
+        : [];
+      return {
+        goals: { ...fallback.goals, ...(p.goals || {}) },
+        drawers,
+        fixedDishes,
+        mealsByDate: p.mealsByDate && typeof p.mealsByDate === 'object' ? p.mealsByDate : {}
+      };
+    }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nutriduo_data_v3');
-        if (!raw) return defaultState();
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('nutriduo_data_v4')
+          || localStorage.getItem('nutriduo_data_v3');
+        const base = defaultState();
+        if (!raw) return base;
         const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed, profiles: { ...defaultState().profiles, ...(parsed.profiles || {}) } };
+        const now = new Date();
+        return {
+          activeProfile: parsed.activeProfile === 'Elena' ? 'Elena' : 'Raul',
+          date: parsed.date || todayStr(),
+          viewYear: typeof parsed.viewYear === 'number' ? parsed.viewYear : now.getFullYear(),
+          viewMonth: typeof parsed.viewMonth === 'number' ? parsed.viewMonth : now.getMonth(),
+          selectedDrawer: parsed.selectedDrawer || 'ALL',
+          darkMode: Boolean(parsed.darkMode),
+          profiles: {
+            Raul: normalizeProfile(parsed.profiles?.Raul, base.profiles.Raul),
+            Elena: normalizeProfile(parsed.profiles?.Elena, base.profiles.Elena)
+          }
+        };
       } catch {
         return defaultState();
       }
@@ -274,9 +415,9 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       const badge = document.getElementById('save-badge');
       badge.textContent = 'Guardado ✓';
-      badge.classList.remove('opacity-50');
+      badge.classList.remove('opacity-60');
       clearTimeout(window.__saveBadgeTimer);
-      window.__saveBadgeTimer = setTimeout(() => badge.classList.add('opacity-70'), 1200);
+      window.__saveBadgeTimer = setTimeout(() => badge.classList.add('opacity-60'), 1200);
     }
 
     function getApiKey() {
@@ -295,20 +436,48 @@
       const badge = document.getElementById('key-status-badge');
       if (hasKey) {
         badge.textContent = 'Clave guardada';
-        badge.className = 'text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        badge.className = 'text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
       } else {
         badge.textContent = 'Sin clave';
-        badge.className = 'text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300';
+        badge.className = 'text-xs px-2 py-0.5 rounded-full bg-stone-200 dark:bg-slate-800 text-stone-700 dark:text-slate-300';
       }
     }
 
     function applyTheme() {
       document.documentElement.classList.toggle('dark', state.darkMode);
       if (state.darkMode) {
-        document.body.className = 'bg-slate-950 text-slate-100 min-h-screen transition-colors duration-200';
+        document.body.className = 'min-h-screen transition-colors duration-200 bg-slate-950 text-slate-100';
       } else {
-        document.body.className = 'bg-slate-100 text-slate-900 min-h-screen transition-colors duration-200';
+        document.body.className = 'min-h-screen transition-colors duration-200 bg-stone-100 text-stone-900';
       }
+
+      document.getElementById('theme-label').textContent = state.darkMode ? '☀️ Modo Día' : '🌙 Modo Noche';
+
+      const cardClasses = state.darkMode
+        ? 'bg-slate-900 border-slate-800 text-slate-100'
+        : 'bg-white border-stone-200 text-stone-900 shadow-xs';
+      document.querySelectorAll('.card').forEach(el => {
+        el.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-100', 'bg-white', 'border-stone-200', 'text-stone-900', 'shadow-xs');
+        cardClasses.split(' ').forEach(c => el.classList.add(c));
+      });
+
+      const subcardClasses = state.darkMode
+        ? 'bg-slate-950 border-slate-800 text-slate-100'
+        : 'bg-stone-50 border-stone-200 text-stone-900';
+      document.querySelectorAll('.subcard').forEach(el => {
+        el.classList.remove('bg-slate-950', 'border-slate-800', 'text-slate-100', 'bg-stone-50', 'border-stone-200', 'text-stone-900');
+        subcardClasses.split(' ').forEach(c => el.classList.add(c));
+      });
+
+      const boxClasses = state.darkMode
+        ? 'bg-slate-900 border-slate-800 text-slate-100'
+        : 'bg-white border-stone-200 text-stone-900 shadow-xs';
+      ['profile-box', 'date-box', 'theme-toggle', 'open-settings'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-100', 'bg-white', 'border-stone-200', 'text-stone-900', 'shadow-xs');
+        boxClasses.split(' ').forEach(c => el.classList.add(c));
+      });
     }
 
     function getCurrentProfile() {
@@ -339,16 +508,14 @@
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const msg = data?.error?.message || `Error HTTP ${res.status}`;
-        throw new Error(msg);
+        throw new Error(data?.error?.message || `Error HTTP ${res.status}`);
       }
 
       const textOut = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
       try {
         return JSON.parse(textOut);
       } catch {
-        const cleaned = textOut.replace(/```json|```/g, '').trim();
-        return JSON.parse(cleaned);
+        return JSON.parse(textOut.replace(/```json|```/g, '').trim());
       }
     }
 
@@ -357,12 +524,219 @@
         const reader = new FileReader();
         reader.onload = () => {
           const result = String(reader.result || '');
-          const base64 = result.split(',')[1] || '';
-          resolve({ base64, mimeType: file.type || 'image/jpeg' });
+          resolve({
+            base64: result.split(',')[1] || '',
+            mimeType: file.type || 'image/jpeg',
+            dataUrl: result,
+            name: file.name || 'foto.jpg'
+          });
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
+    }
+
+    async function handleSelectedPhoto(file) {
+      if (!file) return;
+      const info = await fileToBase64(file);
+      attachedPhoto = info;
+      document.getElementById('photo-thumb').src = info.dataUrl;
+      document.getElementById('photo-name').textContent = info.name;
+      document.getElementById('photo-preview-wrap').classList.remove('hidden');
+    }
+
+    function clearPhoto() {
+      attachedPhoto = null;
+      document.getElementById('camera-input').value = '';
+      document.getElementById('gallery-input').value = '';
+      document.getElementById('photo-preview-wrap').classList.add('hidden');
+    }
+
+    function renderDrawersAndFixed(profile, meals) {
+      const selectEl = document.getElementById('fixed-drawer-select');
+      selectEl.innerHTML = '';
+      profile.drawers.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        selectEl.appendChild(opt);
+      });
+
+      if (state.selectedDrawer !== 'ALL' && !profile.drawers.includes(state.selectedDrawer)) {
+        state.selectedDrawer = 'ALL';
+      }
+
+      const pillsEl = document.getElementById('drawer-filter-pills');
+      pillsEl.innerHTML = '';
+
+      const makePill = (label, value, count) => {
+        const active = state.selectedDrawer === value;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white'
+          : 'px-3 py-1 rounded-full text-xs font-medium border subcard hover:opacity-90';
+        btn.textContent = `${label} (${count})`;
+        btn.onclick = () => {
+          state.selectedDrawer = value;
+          saveState();
+          render();
+        };
+        return btn;
+      };
+
+      pillsEl.appendChild(makePill('Todos', 'ALL', profile.fixedDishes.length));
+      profile.drawers.forEach(drawerName => {
+        const count = profile.fixedDishes.filter(d => d.drawer === drawerName).length;
+        pillsEl.appendChild(makePill(drawerName, drawerName, count));
+      });
+
+      const container = document.getElementById('drawers-container');
+      container.innerHTML = '';
+
+      const visibleDrawers = state.selectedDrawer === 'ALL'
+        ? profile.drawers
+        : profile.drawers.filter(d => d === state.selectedDrawer);
+
+      visibleDrawers.forEach(drawerName => {
+        const dishes = profile.fixedDishes.filter(d => d.drawer === drawerName);
+        const box = document.createElement('div');
+        box.className = 'rounded-xl border subcard p-3 space-y-2';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2';
+        header.innerHTML = `
+          <span class="text-xs font-bold uppercase tracking-wider">📁 ${drawerName} <span class="font-normal opacity-70">(${dishes.length})</span></span>
+        `;
+
+        if (profile.drawers.length > 1) {
+          const delDrawerBtn = document.createElement('button');
+          delDrawerBtn.type = 'button';
+          delDrawerBtn.className = 'text-[11px] text-rose-500 hover:underline';
+          delDrawerBtn.textContent = 'Borrar cajón';
+          delDrawerBtn.onclick = () => {
+            profile.drawers = profile.drawers.filter(d => d !== drawerName);
+            const fallback = profile.drawers[0];
+            profile.fixedDishes.forEach(dish => {
+              if (dish.drawer === drawerName) dish.drawer = fallback;
+            });
+            saveState();
+            render();
+          };
+          header.appendChild(delDrawerBtn);
+        }
+
+        box.appendChild(header);
+
+        if (!dishes.length) {
+          const empty = document.createElement('p');
+          empty.className = 'text-xs text-stone-500 dark:text-slate-400';
+          empty.textContent = 'Cajón vacío. Añade platos aquí con "+ Nuevo plato".';
+          box.appendChild(empty);
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+          dishes.forEach(dish => {
+            const cardBtn = document.createElement('div');
+            cardBtn.className = 'flex items-center justify-between gap-2 rounded-xl border card px-3 py-2';
+
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'text-left flex-1 min-w-0';
+            addBtn.innerHTML = `
+              <p class="text-xs font-semibold truncate">+ ${dish.name}</p>
+              <p class="text-[11px] text-stone-500 dark:text-slate-400">${dish.kcal} kcal · ${dish.pro}g P · ${dish.fat}g G</p>
+            `;
+            addBtn.onclick = () => {
+              meals.push({ id: Date.now() + Math.random(), name: dish.name, kcal: dish.kcal, pro: dish.pro, fat: dish.fat });
+              saveState();
+              render();
+            };
+
+            const rmBtn = document.createElement('button');
+            rmBtn.type = 'button';
+            rmBtn.className = 'text-xs text-stone-400 hover:text-rose-500 px-1';
+            rmBtn.title = 'Eliminar plato fijo';
+            rmBtn.textContent = '✕';
+            rmBtn.onclick = () => {
+              const idx = profile.fixedDishes.indexOf(dish);
+              if (idx !== -1) profile.fixedDishes.splice(idx, 1);
+              saveState();
+              render();
+            };
+
+            cardBtn.appendChild(addBtn);
+            cardBtn.appendChild(rmBtn);
+            grid.appendChild(cardBtn);
+          });
+
+          box.appendChild(grid);
+        }
+
+        container.appendChild(box);
+      });
+    }
+
+    function renderDashboard(profile) {
+      const year = state.viewYear;
+      const month = state.viewMonth;
+      const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      document.getElementById('month-label').textContent = `${monthNames[month]} ${year} · ${state.activeProfile}`;
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDayMondayBased = (new Date(year, month, 1).getDay() + 6) % 7;
+
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDayMondayBased; i++) {
+        grid.appendChild(document.createElement('div'));
+      }
+
+      let activeDays = 0;
+      let totalKcalMonth = 0;
+      let totalProMonth = 0;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mm = String(month + 1).padStart(2, '0');
+        const dd = String(d).padStart(2, '0');
+        const dateStr = `${year}-${mm}-${dd}`;
+        const dayMeals = profile.mealsByDate[dateStr] || [];
+        const dayKcal = dayMeals.reduce((a, m) => a + (Number(m.kcal) || 0), 0);
+        const dayPro = dayMeals.reduce((a, m) => a + (Number(m.pro) || 0), 0);
+
+        if (dayMeals.length > 0) {
+          activeDays += 1;
+          totalKcalMonth += dayKcal;
+          totalProMonth += dayPro;
+        }
+
+        const isSelected = state.date === dateStr;
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = `rounded-xl border p-1.5 text-left transition min-h-[54px] flex flex-col justify-between ${
+          isSelected
+            ? 'border-emerald-500 ring-2 ring-emerald-500/30 subcard'
+            : 'subcard hover:opacity-90'
+        }`;
+        cell.innerHTML = `
+          <span class="text-[11px] font-semibold">${d}</span>
+          <span class="text-[10px] truncate ${dayKcal > 0 ? 'text-emerald-600 dark:text-emerald-400 font-medium' : 'opacity-40'}">
+            ${dayKcal > 0 ? `${Math.round(dayKcal)} kcal` : '—'}
+          </span>
+        `;
+        cell.onclick = () => {
+          state.date = dateStr;
+          saveState();
+          render();
+        };
+        grid.appendChild(cell);
+      }
+
+      document.getElementById('month-days-count').textContent = String(activeDays);
+      document.getElementById('month-avg-kcal').textContent = activeDays ? String(Math.round(totalKcalMonth / activeDays)) : '0';
+      document.getElementById('month-avg-pro').textContent = activeDays ? `${Math.round(totalProMonth / activeDays)}g` : '0g';
     }
 
     function render() {
@@ -371,11 +745,11 @@
       const meals = profile.mealsByDate[state.date] || [];
 
       document.getElementById('tab-Raul').className = state.activeProfile === 'Raul'
-        ? 'flex-1 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white'
-        : 'flex-1 py-2 rounded-xl text-sm font-semibold text-slate-400';
+        ? 'flex-1 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white transition'
+        : 'flex-1 py-2 rounded-xl text-sm font-semibold opacity-70 transition';
       document.getElementById('tab-Elena').className = state.activeProfile === 'Elena'
-        ? 'flex-1 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white'
-        : 'flex-1 py-2 rounded-xl text-sm font-semibold text-slate-400';
+        ? 'flex-1 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white transition'
+        : 'flex-1 py-2 rounded-xl text-sm font-semibold opacity-70 transition';
 
       document.getElementById('date-input').value = state.date;
 
@@ -398,41 +772,22 @@
       document.getElementById('goal-fat').textContent = g.fat;
       document.getElementById('rem-fat').textContent = `Restan ${Math.round(g.fat - sum.fat)}g`;
 
-      // Platos fijos
-      const fixedEl = document.getElementById('fixed-list');
-      fixedEl.innerHTML = '';
-      if (!profile.fixedDishes.length) {
-        fixedEl.innerHTML = '<p class="text-xs text-slate-400">Aún no hay platos fijos guardados para este perfil.</p>';
-      } else {
-        profile.fixedDishes.forEach((dish, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs';
-          btn.innerHTML = `<span class="font-semibold block">${dish.name}</span><span class="text-slate-400">${dish.kcal} kcal · ${dish.pro}g P · ${dish.fat}g G</span>`;
-          btn.onclick = () => {
-            meals.push({ id: Date.now() + idx, name: dish.name, kcal: dish.kcal, pro: dish.pro, fat: dish.fat });
-            saveState();
-            render();
-          };
-          fixedEl.appendChild(btn);
-        });
-      }
+      renderDrawersAndFixed(profile, meals);
 
-      // Comidas del día
       const mealsEl = document.getElementById('meals-list');
       mealsEl.innerHTML = '';
       if (!meals.length) {
-        mealsEl.innerHTML = '<p class="text-xs text-slate-400">Sin comidas registradas en esta fecha.</p>';
+        mealsEl.innerHTML = '<p class="text-xs text-stone-500 dark:text-slate-400">Sin comidas registradas en esta fecha.</p>';
       } else {
         meals.forEach((m, i) => {
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2.5 text-sm';
+          row.className = 'flex items-center justify-between gap-2 rounded-xl border subcard px-3 py-2.5 text-sm';
           row.innerHTML = `
             <div>
               <p class="font-medium">${m.name}</p>
-              <p class="text-xs text-slate-400">${m.kcal} kcal · ${m.pro}g proteína · ${m.fat}g grasas</p>
+              <p class="text-xs text-stone-500 dark:text-slate-400">${m.kcal} kcal · ${m.pro}g proteína · ${m.fat}g grasas</p>
             </div>
-            <button type="button" class="text-xs text-rose-400 hover:underline">Eliminar</button>
+            <button type="button" class="text-xs text-rose-500 hover:underline">Eliminar</button>
           `;
           row.querySelector('button').onclick = () => {
             meals.splice(i, 1);
@@ -442,37 +797,47 @@
           mealsEl.appendChild(row);
         });
       }
+
+      renderDashboard(profile);
     }
 
     // Eventos principales
     document.getElementById('tab-Raul').onclick = () => { state.activeProfile = 'Raul'; saveState(); render(); };
     document.getElementById('tab-Elena').onclick = () => { state.activeProfile = 'Elena'; saveState(); render(); };
-    document.getElementById('date-input').onchange = (e) => { state.date = e.target.value || todayStr(); saveState(); render(); };
+    document.getElementById('date-input').onchange = (e) => {
+      state.date = e.target.value || todayStr();
+      const dt = new Date(`${state.date}T12:00:00`);
+      if (!Number.isNaN(dt.getTime())) {
+        state.viewYear = dt.getFullYear();
+        state.viewMonth = dt.getMonth();
+      }
+      saveState();
+      render();
+    };
     document.getElementById('theme-toggle').onclick = () => { state.darkMode = !state.darkMode; saveState(); render(); };
 
-    // Analizar comida
+    // Foto y análisis IA
+    document.getElementById('camera-input').onchange = (e) => handleSelectedPhoto(e.target.files?.[0]);
+    document.getElementById('gallery-input').onchange = (e) => handleSelectedPhoto(e.target.files?.[0]);
+    document.getElementById('clear-photo-btn').onclick = clearPhoto;
+
     document.getElementById('analyze-btn').onclick = async () => {
       const promptText = document.getElementById('meal-prompt').value.trim();
-      const fileInput = document.getElementById('meal-photo');
       const statusEl = document.getElementById('ai-status');
       const previewEl = document.getElementById('ai-preview');
 
-      if (!promptText && !fileInput.files?.[0]) {
-        statusEl.textContent = 'Escribe qué has comido o adjunta una foto.';
+      if (!promptText && !attachedPhoto) {
+        statusEl.textContent = 'Haz una foto, sube una imagen o escribe qué has comido.';
         return;
       }
 
-      statusEl.textContent = 'Analizando con Gemini...';
+      statusEl.textContent = 'Analizando comida con Gemini...';
       try {
-        let imgData = null;
-        if (fileInput.files?.[0]) {
-          imgData = await fileToBase64(fileInput.files[0]);
-        }
-
+        lastAiContext = promptText || 'comida en foto';
         const result = await callGemini({
-          prompt: `Estima los valores nutricionales de esta comida. Responde SOLO con JSON válido con las claves: {"name": string, "kcal": number, "pro": number, "fat": number}. Descripción: ${promptText || 'comida en imagen'}`,
-          imageBase64: imgData?.base64 || null,
-          mimeType: imgData?.mimeType || 'image/jpeg'
+          prompt: `Estima los valores nutricionales de esta comida. Responde SOLO con JSON válido: {"name": string, "kcal": number, "pro": number, "fat": number}. Contexto: ${lastAiContext}`,
+          imageBase64: attachedPhoto?.base64 || null,
+          mimeType: attachedPhoto?.mimeType || 'image/jpeg'
         });
 
         document.getElementById('preview-name').value = result.name || promptText || 'Comida';
@@ -480,7 +845,35 @@
         document.getElementById('preview-pro').value = Math.round(Number(result.pro) || 0);
         document.getElementById('preview-fat').value = Math.round(Number(result.fat) || 0);
         previewEl.classList.remove('hidden');
-        statusEl.textContent = 'Estimación lista. Revisa o edita si lo necesitas antes de añadir.';
+        statusEl.textContent = 'Estimación lista. Puedes afinarla, editarla o añadirla.';
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    };
+
+    document.getElementById('refine-btn').onclick = async () => {
+      const matiz = document.getElementById('refine-input').value.trim();
+      const statusEl = document.getElementById('ai-status');
+      if (!matiz) return;
+
+      const currentName = document.getElementById('preview-name').value;
+      const currentKcal = document.getElementById('preview-kcal').value;
+      const currentPro = document.getElementById('preview-pro').value;
+      const currentFat = document.getElementById('preview-fat').value;
+
+      statusEl.textContent = 'Afinando estimación...';
+      try {
+        const result = await callGemini({
+          prompt: `Actualiza esta estimación nutricional aplicando el nuevo matiz. Estimación actual: "${currentName}" (${currentKcal} kcal, ${currentPro}g proteína, ${currentFat}g grasas). Contexto previo: "${lastAiContext}". Nuevo matiz: "${matiz}". Responde SOLO con JSON válido: {"name": string, "kcal": number, "pro": number, "fat": number}.`,
+          imageBase64: attachedPhoto?.base64 || null,
+          mimeType: attachedPhoto?.mimeType || 'image/jpeg'
+        });
+        document.getElementById('preview-name').value = result.name || currentName;
+        document.getElementById('preview-kcal').value = Math.round(Number(result.kcal) || 0);
+        document.getElementById('preview-pro').value = Math.round(Number(result.pro) || 0);
+        document.getElementById('preview-fat').value = Math.round(Number(result.fat) || 0);
+        document.getElementById('refine-input').value = '';
+        statusEl.textContent = 'Estimación afinada.';
       } catch (err) {
         statusEl.textContent = `Error: ${err.message}`;
       }
@@ -496,8 +889,9 @@
       profile.mealsByDate[state.date].push({ id: Date.now(), name, kcal, pro, fat });
       document.getElementById('ai-preview').classList.add('hidden');
       document.getElementById('meal-prompt').value = '';
-      document.getElementById('meal-photo').value = '';
+      document.getElementById('refine-input').value = '';
       document.getElementById('ai-status').textContent = '';
+      clearPhoto();
       saveState();
       render();
     };
@@ -508,15 +902,42 @@
       const kcal = Number(document.getElementById('preview-kcal').value) || 0;
       const pro = Number(document.getElementById('preview-pro').value) || 0;
       const fat = Number(document.getElementById('preview-fat').value) || 0;
-      profile.fixedDishes.push({ name, kcal, pro, fat });
+      const targetDrawer = state.selectedDrawer !== 'ALL' ? state.selectedDrawer : (profile.drawers[0] || 'Comidas');
+      profile.fixedDishes.push({ name, drawer: targetDrawer, kcal, pro, fat });
       saveState();
       render();
-      document.getElementById('ai-status').textContent = `Guardado "${name}" en Platos fijos.`;
+      document.getElementById('ai-status').textContent = `Guardado "${name}" en el cajón "${targetDrawer}".`;
     };
 
-    // Platos fijos
+    // Cajones y platos fijos
+    document.getElementById('toggle-drawer-form').onclick = () => {
+      document.getElementById('drawer-form').classList.toggle('hidden');
+    };
+
+    document.getElementById('create-drawer-btn').onclick = () => {
+      const input = document.getElementById('new-drawer-name');
+      const name = input.value.trim();
+      if (!name) return;
+      const profile = getCurrentProfile();
+      if (!profile.drawers.includes(name)) {
+        profile.drawers.push(name);
+      }
+      state.selectedDrawer = name;
+      input.value = '';
+      document.getElementById('drawer-form').classList.add('hidden');
+      saveState();
+      render();
+    };
+
     document.getElementById('toggle-fixed-form').onclick = () => {
-      document.getElementById('fixed-form').classList.toggle('hidden');
+      const form = document.getElementById('fixed-form');
+      form.classList.toggle('hidden');
+      if (!form.classList.contains('hidden')) {
+        const profile = getCurrentProfile();
+        if (state.selectedDrawer !== 'ALL' && profile.drawers.includes(state.selectedDrawer)) {
+          document.getElementById('fixed-drawer-select').value = state.selectedDrawer;
+        }
+      }
     };
 
     document.getElementById('calc-fixed-ai-btn').onclick = async () => {
@@ -545,16 +966,48 @@
       const profile = getCurrentProfile();
       const name = document.getElementById('fixed-name').value.trim();
       if (!name) return;
+      const drawer = document.getElementById('fixed-drawer-select').value || profile.drawers[0] || 'Comidas';
       const kcal = Number(document.getElementById('fixed-kcal').value) || 0;
       const pro = Number(document.getElementById('fixed-pro').value) || 0;
       const fat = Number(document.getElementById('fixed-fat').value) || 0;
-      profile.fixedDishes.push({ name, kcal, pro, fat });
+      profile.fixedDishes.push({ name, drawer, kcal, pro, fat });
       document.getElementById('fixed-name').value = '';
       document.getElementById('fixed-ingredients').value = '';
       document.getElementById('fixed-kcal').value = '';
       document.getElementById('fixed-pro').value = '';
       document.getElementById('fixed-fat').value = '';
       document.getElementById('fixed-form').classList.add('hidden');
+      saveState();
+      render();
+    };
+
+    // Dashboard mensual navegación
+    document.getElementById('prev-month-btn').onclick = () => {
+      state.viewMonth -= 1;
+      if (state.viewMonth < 0) {
+        state.viewMonth = 11;
+        state.viewYear -= 1;
+      }
+      saveState();
+      render();
+    };
+
+    document.getElementById('next-month-btn').onclick = () => {
+      state.viewMonth += 1;
+      if (state.viewMonth > 11) {
+        state.viewMonth = 0;
+        state.viewYear += 1;
+      }
+      saveState();
+      render();
+    };
+
+    document.getElementById('clear-demo-btn').onclick = () => {
+      const profile = getCurrentProfile();
+      const prefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}-`;
+      Object.keys(profile.mealsByDate).forEach(k => {
+        if (k.startsWith(prefix)) delete profile.mealsByDate[k];
+      });
       saveState();
       render();
     };
@@ -581,17 +1034,14 @@
 
       const resBox = document.getElementById('test-key-result');
       resBox.classList.remove('hidden');
-      resBox.className = 'text-xs rounded-lg p-2.5 border border-slate-700 bg-slate-900 text-slate-300';
       resBox.textContent = `Probando conexión con ${MODEL_ID}...`;
 
       try {
-        await callGemini({
-          prompt: 'Responde solo con JSON válido: {"ok": true}'
-        });
-        resBox.className = 'text-xs rounded-lg p-2.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-300';
+        await callGemini({ prompt: 'Responde solo con JSON válido: {"ok": true}' });
+        resBox.className = 'text-xs rounded-lg p-2.5 border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
         resBox.textContent = `✓ Conexión correcta con ${MODEL_ID}.`;
       } catch (err) {
-        resBox.className = 'text-xs rounded-lg p-2.5 border border-rose-500/40 bg-rose-500/10 text-rose-300';
+        resBox.className = 'text-xs rounded-lg p-2.5 border border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300';
         resBox.textContent = `✕ Error al conectar: ${err.message}`;
       }
     };
@@ -603,9 +1053,7 @@
     };
 
     document.getElementById('save-settings-btn').onclick = () => {
-      const keyVal = document.getElementById('api-key-input').value.trim();
-      setApiKey(keyVal);
-
+      setApiKey(document.getElementById('api-key-input').value.trim());
       const profile = getCurrentProfile();
       profile.goals = {
         kcal: Number(document.getElementById('goal-kcal-input').value) || 2400,
@@ -636,7 +1084,14 @@
         try {
           const imported = JSON.parse(String(reader.result || '{}'));
           if (imported.profiles) {
-            state = { ...defaultState(), ...imported, profiles: { ...defaultState().profiles, ...imported.profiles } };
+            state = {
+              ...state,
+              ...imported,
+              profiles: {
+                Raul: normalizeProfile(imported.profiles.Raul, state.profiles.Raul),
+                Elena: normalizeProfile(imported.profiles.Elena, state.profiles.Elena)
+              }
+            };
             saveState();
             render();
           }
