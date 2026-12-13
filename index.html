@@ -76,7 +76,7 @@
     </section>
 
     <!-- Analizador con IA (Foto directa + Galería + Texto + Afinar) -->
-    <section class="card rounded-2xl p-4 border space-y-3 transition">
+    <section id="analyzer-section" class="card rounded-2xl p-4 border space-y-3 transition">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Analizar comida con IA</h2>
         <div class="flex items-center gap-2">
@@ -260,6 +260,25 @@
         <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
       </div>
       <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+      <!-- Detalle instantáneo al pinchar un día del calendario -->
+      <div id="calendar-day-detail" class="rounded-xl border subcard p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p id="detail-date-title" class="text-xs font-bold uppercase tracking-wider"></p>
+            <p id="detail-date-summary" class="text-xs text-stone-500 dark:text-slate-400"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="detail-add-meal-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">
+              + Añadir en este día
+            </button>
+            <button id="detail-close-btn" type="button" class="text-xs text-stone-500 dark:text-slate-400 hover:underline">
+              Ocultar
+            </button>
+          </div>
+        </div>
+        <div id="detail-meals-list" class="space-y-1.5"></div>
+      </div>
     </section>
   </div>
 
@@ -331,7 +350,7 @@
 
   <script>
     const MODEL_ID = 'gemini-3.5-flash-lite';
-    const STORAGE_KEY = 'nutriduo_data_v5';
+    const STORAGE_KEY = 'nutriduo_data_v6';
     const KEY_STORAGE = 'nutriduo_gemini_api_key';
 
     const todayStr = () => new Date().toISOString().slice(0, 10);
@@ -345,9 +364,12 @@
 
     const defaultState = () => {
       const now = new Date();
+      const today = todayStr();
       return {
         activeProfile: 'Raul',
-        date: todayStr(),
+        date: today,
+        detailDate: today,
+        showDetailPanel: true,
         viewYear: now.getFullYear(),
         viewMonth: now.getMonth(),
         selectedDrawer: 'ALL',
@@ -388,15 +410,19 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('nutriduo_data_v5')
           || localStorage.getItem('nutriduo_data_v4')
           || localStorage.getItem('nutriduo_data_v3');
         const base = defaultState();
         if (!raw) return base;
         const parsed = JSON.parse(raw);
         const now = new Date();
+        const activeDate = parsed.date || todayStr();
         return {
           activeProfile: parsed.activeProfile === 'Elena' ? 'Elena' : 'Raul',
-          date: parsed.date || todayStr(),
+          date: activeDate,
+          detailDate: parsed.detailDate || activeDate,
+          showDetailPanel: parsed.showDetailPanel !== undefined ? Boolean(parsed.showDetailPanel) : true,
           viewYear: typeof parsed.viewYear === 'number' ? parsed.viewYear : now.getFullYear(),
           viewMonth: typeof parsed.viewMonth === 'number' ? parsed.viewMonth : now.getMonth(),
           selectedDrawer: parsed.selectedDrawer || 'ALL',
@@ -678,6 +704,53 @@
       });
     }
 
+    function renderDayDetailPanel(profile) {
+      const panel = document.getElementById('calendar-day-detail');
+      if (!state.showDetailPanel) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+
+      const targetDate = state.detailDate || state.date;
+      const dayMeals = profile.mealsByDate[targetDate] || [];
+      const sum = dayMeals.reduce((acc, m) => ({
+        kcal: acc.kcal + (Number(m.kcal) || 0),
+        pro: acc.pro + (Number(m.pro) || 0),
+        fat: acc.fat + (Number(m.fat) || 0)
+      }), { kcal: 0, pro: 0, fat: 0 });
+
+      document.getElementById('detail-date-title').textContent = `Detalle del día · ${targetDate}`;
+      document.getElementById('detail-date-summary').textContent =
+        `${Math.round(sum.kcal)} kcal · ${Math.round(sum.pro)}g proteína · ${Math.round(sum.fat)}g grasas (${dayMeals.length} ${dayMeals.length === 1 ? 'comida' : 'comidas'})`;
+
+      const listEl = document.getElementById('detail-meals-list');
+      listEl.innerHTML = '';
+
+      if (!dayMeals.length) {
+        listEl.innerHTML = '<p class="text-xs text-stone-500 dark:text-slate-400">No hay comidas registradas en este día.</p>';
+        return;
+      }
+
+      dayMeals.forEach((m, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 rounded-lg border card px-3 py-2 text-xs';
+        row.innerHTML = `
+          <div>
+            <p class="font-semibold">${m.name}</p>
+            <p class="text-[11px] text-stone-500 dark:text-slate-400">${m.kcal} kcal · ${m.pro}g P · ${m.fat}g G</p>
+          </div>
+          <button type="button" class="text-rose-500 hover:underline">Borrar</button>
+        `;
+        row.querySelector('button').onclick = () => {
+          dayMeals.splice(idx, 1);
+          saveState();
+          render();
+        };
+        listEl.appendChild(row);
+      });
+    }
+
     function renderDashboard(profile) {
       const year = state.viewYear;
       const month = state.viewMonth;
@@ -728,6 +801,8 @@
         `;
         cell.onclick = () => {
           state.date = dateStr;
+          state.detailDate = dateStr;
+          state.showDetailPanel = true;
           saveState();
           render();
         };
@@ -737,6 +812,8 @@
       document.getElementById('month-days-count').textContent = String(activeDays);
       document.getElementById('month-avg-kcal').textContent = activeDays ? String(Math.round(totalKcalMonth / activeDays)) : '0';
       document.getElementById('month-avg-pro').textContent = activeDays ? `${Math.round(totalProMonth / activeDays)}g` : '0g';
+
+      renderDayDetailPanel(profile);
     }
 
     function render() {
@@ -806,6 +883,8 @@
     document.getElementById('tab-Elena').onclick = () => { state.activeProfile = 'Elena'; saveState(); render(); };
     document.getElementById('date-input').onchange = (e) => {
       state.date = e.target.value || todayStr();
+      state.detailDate = state.date;
+      state.showDetailPanel = true;
       const dt = new Date(`${state.date}T12:00:00`);
       if (!Number.isNaN(dt.getTime())) {
         state.viewYear = dt.getFullYear();
@@ -815,6 +894,19 @@
       render();
     };
     document.getElementById('theme-toggle').onclick = () => { state.darkMode = !state.darkMode; saveState(); render(); };
+
+    // Acciones del panel de detalle del calendario
+    document.getElementById('detail-close-btn').onclick = () => {
+      state.showDetailPanel = false;
+      saveState();
+      render();
+    };
+    document.getElementById('detail-add-meal-btn').onclick = () => {
+      state.date = state.detailDate || state.date;
+      saveState();
+      render();
+      document.getElementById('analyzer-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
 
     // Foto y análisis IA
     document.getElementById('camera-input').onchange = (e) => handleSelectedPhoto(e.target.files?.[0]);
