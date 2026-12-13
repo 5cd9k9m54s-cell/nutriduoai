@@ -1,17 +1,39 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NutriDuo AI — Raul & Elena</title>
+  <title>NutriDúo — Raul & Elena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class'
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
     };
   </script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .hidden {
+      display: none !important;
+    }
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+  </style>
 </head>
-<body class="min-h-screen transition-colors duration-200 bg-stone-100 text-stone-900">
+<body class="bg-slate-950 text-slate-100 min-h-screen">
   <div id="app" class="max-w-3xl mx-auto px-4 py-5 space-y-5">
     <!-- Cabecera -->
     <header id="header-bar" class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-300 dark:border-slate-800 pb-4">
@@ -21,7 +43,7 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-xl font-bold tracking-tight">NutriDuo AI</h1>
+            <h1 class="text-xl font-bold tracking-tight">NutriDúo</h1>
             <span id="save-badge" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
               Guardado ✓
             </span>
@@ -90,9 +112,9 @@
 
     <!-- SUBPESTAÑA 1: REGISTRO -->
     <div id="view-registro" class="space-y-5">
-      <!-- Analizador con IA (Foto directa + Galería + Texto + Afinar) -->
+      <!-- Analizador con IA (Multi-foto + Texto + Afinar) -->
       <section id="analyzer-section" class="card rounded-2xl p-4 border space-y-3 transition">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Analizar comida con IA</h2>
           <div class="flex items-center gap-2">
             <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25">
@@ -100,21 +122,21 @@
               <input id="camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
             </label>
             <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold border subcard hover:opacity-90">
-              🖼️ Galería
-              <input id="gallery-input" type="file" accept="image/*" class="hidden" />
+              🖼️ Galería (1 o varias)
+              <input id="gallery-input" type="file" accept="image/*" multiple class="hidden" />
             </label>
           </div>
         </div>
 
-        <div id="photo-preview-wrap" class="hidden flex items-center gap-3 p-2.5 rounded-xl border subcard">
-          <img id="photo-thumb" src="" alt="Vista previa" class="w-16 h-16 object-cover rounded-lg border border-stone-300 dark:border-slate-700" />
-          <div class="flex-1 min-w-0">
-            <p id="photo-name" class="text-xs font-medium truncate"></p>
-            <button id="clear-photo-btn" type="button" class="text-xs text-rose-500 hover:underline mt-1">Quitar foto</button>
+        <div id="photo-preview-wrap" class="hidden space-y-2 p-2.5 rounded-xl border subcard">
+          <div class="flex items-center justify-between">
+            <span id="photo-count-label" class="text-xs font-medium text-stone-500 dark:text-slate-400"></span>
+            <button id="clear-photo-btn" type="button" class="text-xs text-rose-500 hover:underline">Quitar todas</button>
           </div>
+          <div id="photo-thumbs-grid" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <textarea id="meal-prompt" rows="2" placeholder="Describe qué has comido o añade detalles de la foto (ej.: 200 ml leche semidesnatada, 2 cucharaditas cacao y 8 tostarrica...)" class="w-full rounded-xl border subcard p-3 text-sm outline-none focus:border-emerald-500"></textarea>
+        <textarea id="meal-prompt" rows="2" placeholder="Describe qué has comido o añade detalles de las fotos (ej.: ñoquis con queso feta, sándwich de havarti light y jamón cocido...)" class="w-full rounded-xl border subcard p-3 text-sm outline-none focus:border-emerald-500"></textarea>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="ai-status" class="text-xs text-stone-500 dark:text-slate-400"></span>
@@ -149,7 +171,7 @@
 
           <!-- Modo Afinar -->
           <div class="pt-2 border-t border-stone-200 dark:border-slate-800 space-y-2">
-            <p class="text-xs font-medium text-stone-500 dark:text-slate-400">Afinar con IA (ej.: "era desnatada", "pesaba unos 200g", "llevaba aceite"):</p>
+            <p class="text-xs font-medium text-stone-500 dark:text-slate-400">Afinar con IA (ej.: "eran 2 lonchas", "pesaba unos 200g", "sin aceite"):</p>
             <div class="flex gap-2">
               <input id="refine-input" type="text" placeholder="Escribe un matiz para recalcular..." class="flex-1 rounded-lg border card px-3 py-1.5 text-xs outline-none focus:border-emerald-500" />
               <button id="refine-btn" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
@@ -358,6 +380,54 @@
         <div id="test-key-result" class="hidden text-xs rounded-lg p-2.5 border"></div>
       </div>
 
+      <!-- Despensa habitual compartida/exportable en segundo plano (2+ fotos + nota) -->
+      <div class="rounded-xl border subcard p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Despensa habitual (2.º plano)</span>
+          <span id="pantry-count-badge" class="text-xs px-2 py-0.5 rounded-full border card">0 guardados</span>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-slate-400">Sube 2 fotos (envase + tabla nutricional) y/o escribe una nota con lo que consideres importante (peso total, marca, porción). Queda guardado en segundo plano y puedes exportarlo aparte para tu novia.</p>
+
+        <input id="pantry-name-input" type="text" placeholder="Nombre del producto (ej.: Queso feta Mercadona)" class="w-full rounded-lg border card px-3 py-1.5 text-xs outline-none focus:border-emerald-500" />
+        <textarea id="pantry-notes-input" rows="2" placeholder="Nota opcional (ej.: el envase trae 200g, o la tabla viene por 100g, o cómo lo usáis...)" class="w-full rounded-lg border card px-3 py-1.5 text-xs outline-none focus:border-emerald-500"></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="cursor-pointer px-2.5 py-1.5 rounded-lg border card text-xs font-medium hover:opacity-90">
+            📷 Fotos envase / tabla
+            <input id="pantry-photo-input" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+          <button id="save-pantry-btn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
+            Guardar en despensa
+          </button>
+        </div>
+
+        <div id="pantry-photos-preview" class="hidden space-y-1.5 rounded-lg border card p-2">
+          <div class="flex items-center justify-between">
+            <span id="pantry-photos-count" class="text-[11px] text-stone-500 dark:text-slate-400"></span>
+            <button id="clear-pantry-photos-btn" type="button" class="text-[11px] text-rose-500 hover:underline">Quitar fotos</button>
+          </div>
+          <div id="pantry-photos-grid" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="pantry-status" class="text-xs text-stone-500 dark:text-slate-400"></div>
+
+        <!-- Exportación / Importación específica de Despensa -->
+        <div class="flex gap-2 pt-1 border-t border-stone-200 dark:border-slate-800">
+          <button id="export-pantry-btn" type="button" class="flex-1 py-1.5 rounded-lg border card text-xs font-medium hover:opacity-90">
+            📤 Exportar despensa
+          </button>
+          <label class="flex-1 py-1.5 rounded-lg border card text-xs font-medium text-center cursor-pointer hover:opacity-90">
+            📥 Importar despensa
+            <input id="import-pantry-input" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+
+        <button id="toggle-pantry-list-btn" type="button" class="text-[11px] text-sky-600 dark:text-sky-400 hover:underline">
+          Ver / gestionar guardados
+        </button>
+        <div id="pantry-list" class="hidden space-y-1.5 pt-1"></div>
+      </div>
+
       <!-- Objetivos -->
       <div class="rounded-xl border subcard p-3 space-y-2.5">
         <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400 block">Objetivos diarios · <span id="settings-profile-label">Raul</span></span>
@@ -377,15 +447,15 @@
         </div>
       </div>
 
-      <!-- JSON -->
+      <!-- JSON completo -->
       <div class="rounded-xl border subcard p-3 space-y-2">
-        <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400 block">Copia de seguridad (JSON)</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400 block">Copia de seguridad completa (JSON)</span>
         <div class="flex gap-2">
           <button id="export-json-btn" type="button" class="flex-1 py-2 rounded-lg border card text-xs font-medium hover:opacity-90">
-            Exportar JSON
+            Exportar todo JSON
           </button>
           <label class="flex-1 py-2 rounded-lg border card text-xs font-medium text-center cursor-pointer hover:opacity-90">
-            Importar JSON
+            Importar todo JSON
             <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
           </label>
         </div>
@@ -398,17 +468,25 @@
   </div>
 
   <script>
-    const MODEL_ID = 'gemini-3.5-flash-lite';
-    const STORAGE_KEY = 'nutriduo_data_v7';
+    const MODEL_ID = 'gemini-3-flash-preview';
+    const STORAGE_KEY = 'nutriduo_data_v11';
     const KEY_STORAGE = 'nutriduo_gemini_api_key';
 
-    const todayStr = () => new Date().toISOString().slice(0, 10);
+    // Devuelve la fecha local en formato YYYY-MM-DD
+    const todayStr = () => {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    };
 
     const defaultProfileData = (kcal, pro, fat) => ({
       activeSubtab: 'registro',
       goals: { kcal, pro, fat },
       drawers: ['Desayuno', 'Comidas', 'Cenas', 'Snacks'],
       fixedDishes: [],
+      pantry: [],
       mealsByDate: {}
     });
 
@@ -423,7 +501,8 @@
         viewYear: now.getFullYear(),
         viewMonth: now.getMonth(),
         selectedDrawer: 'ALL',
-        darkMode: false,
+        darkMode: true,
+        sharedPantry: [],
         profiles: {
           Raul: defaultProfileData(2400, 160, 80),
           Elena: defaultProfileData(1900, 130, 65)
@@ -432,9 +511,21 @@
     };
 
     let state = loadState();
-    let attachedPhoto = null;
+    let attachedPhotos = [];
+    let pantryPhotos = [];
     let lastAiContext = '';
     let editingFixedIndex = null;
+
+    function normalizePantryList(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.map(item => ({
+        name: String(item.name || 'Producto').trim(),
+        basis: String(item.basis || 'por 100g').trim(),
+        kcal: Number(item.kcal) || 0,
+        pro: Number(item.pro) || 0,
+        fat: Number(item.fat) || 0
+      }));
+    }
 
     function normalizeProfile(rawP, fallback) {
       const p = rawP || {};
@@ -459,13 +550,24 @@
         goals: { ...fallback.goals, ...(p.goals || {}) },
         drawers,
         fixedDishes,
+        pantry: normalizePantryList(p.pantry),
         mealsByDate: p.mealsByDate && typeof p.mealsByDate === 'object' ? p.mealsByDate : {}
       };
+    }
+
+    function mergeUniquePantry(targetList, incomingList) {
+      const map = new Map();
+      targetList.forEach(item => map.set(item.name.toLowerCase(), item));
+      incomingList.forEach(item => map.set(item.name.toLowerCase(), item));
+      return Array.from(map.values());
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('nutriduo_data_v9')
+          || localStorage.getItem('nutriduo_data_v8')
+          || localStorage.getItem('nutriduo_data_v7')
           || localStorage.getItem('nutriduo_data_v6')
           || localStorage.getItem('nutriduo_data_v5')
           || localStorage.getItem('nutriduo_data_v4')
@@ -475,6 +577,14 @@
         const parsed = JSON.parse(raw);
         const now = new Date();
         const activeDate = parsed.date || todayStr();
+        const raul = normalizeProfile(parsed.profiles?.Raul, base.profiles.Raul);
+        const elena = normalizeProfile(parsed.profiles?.Elena, base.profiles.Elena);
+        const shared = mergeUniquePantry(
+          normalizePantryList(parsed.sharedPantry),
+          mergeUniquePantry(raul.pantry, elena.pantry)
+        );
+        raul.pantry = [...shared];
+        elena.pantry = [...shared];
         return {
           activeProfile: parsed.activeProfile === 'Elena' ? 'Elena' : 'Raul',
           date: activeDate,
@@ -483,11 +593,9 @@
           viewYear: typeof parsed.viewYear === 'number' ? parsed.viewYear : now.getFullYear(),
           viewMonth: typeof parsed.viewMonth === 'number' ? parsed.viewMonth : now.getMonth(),
           selectedDrawer: parsed.selectedDrawer || 'ALL',
-          darkMode: Boolean(parsed.darkMode),
-          profiles: {
-            Raul: normalizeProfile(parsed.profiles?.Raul, base.profiles.Raul),
-            Elena: normalizeProfile(parsed.profiles?.Elena, base.profiles.Elena)
-          }
+          darkMode: parsed.darkMode !== undefined ? Boolean(parsed.darkMode) : true,
+          sharedPantry: shared,
+          profiles: { Raul: raul, Elena: elena }
         };
       } catch {
         return defaultState();
@@ -495,22 +603,36 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      const badge = document.getElementById('save-badge');
-      badge.textContent = 'Guardado ✓';
-      badge.classList.remove('opacity-60');
-      clearTimeout(window.__saveBadgeTimer);
-      window.__saveBadgeTimer = setTimeout(() => badge.classList.add('opacity-60'), 1200);
+      try {
+        state.profiles.Raul.pantry = [...state.sharedPantry];
+        state.profiles.Elena.pantry = [...state.sharedPantry];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const badge = document.getElementById('save-badge');
+        badge.textContent = 'Guardado ✓';
+        badge.classList.remove('opacity-60');
+        clearTimeout(window.__saveBadgeTimer);
+        window.__saveBadgeTimer = setTimeout(() => badge.classList.add('opacity-60'), 1200);
+      } catch {
+        // Ignora errores de cuota si el almacenamiento está lleno
+      }
     }
 
     function getApiKey() {
-      return (localStorage.getItem(KEY_STORAGE) || '').trim();
+      try {
+        return (localStorage.getItem(KEY_STORAGE) || '').trim();
+      } catch {
+        return '';
+      }
     }
 
     function setApiKey(val) {
       const clean = (val || '').trim();
-      if (clean) localStorage.setItem(KEY_STORAGE, clean);
-      else localStorage.removeItem(KEY_STORAGE);
+      try {
+        if (clean) localStorage.setItem(KEY_STORAGE, clean);
+        else localStorage.removeItem(KEY_STORAGE);
+      } catch {
+        // Ignora errores de acceso a localStorage
+      }
       renderKeyStatus();
     }
 
@@ -524,6 +646,14 @@
         badge.textContent = 'Sin clave';
         badge.className = 'text-xs px-2 py-0.5 rounded-full bg-stone-200 dark:bg-slate-800 text-stone-700 dark:text-slate-300';
       }
+    }
+
+    function getPantryContextText() {
+      if (!state.sharedPantry || !state.sharedPantry.length) return '';
+      const lines = state.sharedPantry.map(p =>
+        `- ${p.name} (${p.basis}): ${p.kcal} kcal, ${p.pro}g proteína, ${p.fat}g grasas`
+      );
+      return `\nDespensa habitual de referencia del hogar (úsala por defecto cuando el plato o ingrediente coincida, ajustando cantidades según la ración):\n${lines.join('\n')}`;
     }
 
     function applyTheme() {
@@ -569,13 +699,15 @@
       return p;
     }
 
-    async function callGemini({ prompt, imageBase64 = null, mimeType = 'image/jpeg', jsonMode = true }) {
+    async function callGemini({ prompt, images = [], jsonMode = true }) {
       const apiKey = getApiKey();
       if (!apiKey) throw new Error('No hay ninguna API Key guardada. Entra en Ajustes y pégala.');
 
       const parts = [];
-      if (imageBase64) {
-        parts.push({ inline_data: { mime_type: mimeType, data: imageBase64 } });
+      for (const img of images) {
+        if (img?.base64) {
+          parts.push({ inline_data: { mime_type: img.mimeType || 'image/jpeg', data: img.base64 } });
+        }
       }
       parts.push({ text: prompt });
 
@@ -624,20 +756,106 @@
       });
     }
 
-    async function handleSelectedPhoto(file) {
-      if (!file) return;
-      const info = await fileToBase64(file);
-      attachedPhoto = info;
-      document.getElementById('photo-thumb').src = info.dataUrl;
-      document.getElementById('photo-name').textContent = info.name;
-      document.getElementById('photo-preview-wrap').classList.remove('hidden');
+    function renderMealPhotosPreview() {
+      const wrap = document.getElementById('photo-preview-wrap');
+      const grid = document.getElementById('photo-thumbs-grid');
+      const label = document.getElementById('photo-count-label');
+      grid.innerHTML = '';
+
+      if (!attachedPhotos.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      label.textContent = `${attachedPhotos.length} ${attachedPhotos.length === 1 ? 'foto adjunta' : 'fotos adjuntas'}`;
+
+      attachedPhotos.forEach((ph, idx) => {
+        const item = document.createElement('div');
+        item.className = 'relative group';
+        item.innerHTML = `
+          <img src="${ph.dataUrl}" alt="${ph.name}" class="w-16 h-16 object-cover rounded-lg border border-stone-300 dark:border-slate-700" />
+          <button type="button" title="Quitar foto" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[11px] font-bold flex items-center justify-center shadow">✕</button>
+        `;
+        item.querySelector('button').onclick = () => {
+          attachedPhotos.splice(idx, 1);
+          renderMealPhotosPreview();
+        };
+        grid.appendChild(item);
+      });
     }
 
-    function clearPhoto() {
-      attachedPhoto = null;
+    async function handleSelectedMealFiles(files) {
+      if (!files || !files.length) return;
+      for (const file of Array.from(files)) {
+        const info = await fileToBase64(file);
+        attachedPhotos.push(info);
+      }
+      renderMealPhotosPreview();
+    }
+
+    function clearMealPhotos() {
+      attachedPhotos = [];
       document.getElementById('camera-input').value = '';
       document.getElementById('gallery-input').value = '';
-      document.getElementById('photo-preview-wrap').classList.add('hidden');
+      renderMealPhotosPreview();
+    }
+
+    function renderPantryPhotosPreview() {
+      const wrap = document.getElementById('pantry-photos-preview');
+      const grid = document.getElementById('pantry-photos-grid');
+      const label = document.getElementById('pantry-photos-count');
+      grid.innerHTML = '';
+
+      if (!pantryPhotos.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      label.textContent = `${pantryPhotos.length} ${pantryPhotos.length === 1 ? 'foto lista' : 'fotos listas'}`;
+
+      pantryPhotos.forEach((ph, idx) => {
+        const item = document.createElement('div');
+        item.className = 'relative';
+        item.innerHTML = `
+          <img src="${ph.dataUrl}" alt="${ph.name}" class="w-14 h-14 object-cover rounded-lg border border-stone-300 dark:border-slate-700" />
+          <button type="button" title="Quitar foto" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">✕</button>
+        `;
+        item.querySelector('button').onclick = () => {
+          pantryPhotos.splice(idx, 1);
+          renderPantryPhotosPreview();
+        };
+        grid.appendChild(item);
+      });
+    }
+
+    function renderPantrySection() {
+      const count = state.sharedPantry.length;
+      document.getElementById('pantry-count-badge').textContent = `${count} ${count === 1 ? 'guardado' : 'guardados'}`;
+      const listEl = document.getElementById('pantry-list');
+      listEl.innerHTML = '';
+      if (!count) {
+        listEl.innerHTML = '<p class="text-[11px] text-stone-500 dark:text-slate-400">Aún no hay productos guardados en segundo plano.</p>';
+        return;
+      }
+      state.sharedPantry.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 rounded-lg border card px-2.5 py-1.5 text-xs';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="font-semibold truncate">${item.name} <span class="font-normal opacity-70">(${item.basis})</span></p>
+            <p class="text-[11px] text-stone-500 dark:text-slate-400">${item.kcal} kcal · ${item.pro}g P · ${item.fat}g G</p>
+          </div>
+          <button type="button" class="text-[11px] text-rose-500 hover:underline shrink-0">Quitar</button>
+        `;
+        row.querySelector('button').onclick = () => {
+          state.sharedPantry.splice(idx, 1);
+          saveState();
+          renderPantrySection();
+        };
+        listEl.appendChild(row);
+      });
     }
 
     function openFixedFormForEdit(profile, dish, realIndex) {
@@ -922,7 +1140,6 @@
       const listEl = document.getElementById('auto-advice-list');
       listEl.innerHTML = '';
 
-      // Media de los últimos 7 días con registro
       const datesWithMeals = Object.keys(profile.mealsByDate)
         .filter(d => Array.isArray(profile.mealsByDate[d]) && profile.mealsByDate[d].length > 0)
         .sort()
@@ -943,8 +1160,6 @@
       const avgFat = avg ? Math.round(avg.fat / datesWithMeals.length) : null;
 
       const items = [];
-
-      // Hoy vs objetivos
       const remKcal = Math.round(g.kcal - todaySum.kcal);
       const remPro = Math.round(g.pro - todaySum.pro);
       const remFat = Math.round(g.fat - todaySum.fat);
@@ -1030,7 +1245,6 @@
 
       document.getElementById('date-input').value = state.date;
 
-      // Subpestañas del perfil activo
       const subtabs = ['registro', 'dashboard', 'consejos'];
       subtabs.forEach(st => {
         const btn = document.getElementById(`subtab-${st}`);
@@ -1144,28 +1358,33 @@
       document.getElementById('analyzer-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    // Foto y análisis IA
-    document.getElementById('camera-input').onchange = (e) => handleSelectedPhoto(e.target.files?.[0]);
-    document.getElementById('gallery-input').onchange = (e) => handleSelectedPhoto(e.target.files?.[0]);
-    document.getElementById('clear-photo-btn').onclick = clearPhoto;
+    // Multi-foto y análisis IA de comidas
+    document.getElementById('camera-input').onchange = async (e) => {
+      await handleSelectedMealFiles(e.target.files);
+      e.target.value = '';
+    };
+    document.getElementById('gallery-input').onchange = async (e) => {
+      await handleSelectedMealFiles(e.target.files);
+      e.target.value = '';
+    };
+    document.getElementById('clear-photo-btn').onclick = clearMealPhotos;
 
     document.getElementById('analyze-btn').onclick = async () => {
       const promptText = document.getElementById('meal-prompt').value.trim();
       const statusEl = document.getElementById('ai-status');
       const previewEl = document.getElementById('ai-preview');
 
-      if (!promptText && !attachedPhoto) {
-        statusEl.textContent = 'Haz una foto, sube una imagen o escribe qué has comido.';
+      if (!promptText && !attachedPhotos.length) {
+        statusEl.textContent = 'Haz una foto, sube imágenes o escribe qué has comido.';
         return;
       }
 
       statusEl.textContent = 'Analizando comida con Gemini...';
       try {
-        lastAiContext = promptText || 'comida en foto';
+        lastAiContext = promptText || `comida en ${attachedPhotos.length} foto(s)`;
         const result = await callGemini({
-          prompt: `Estima los valores nutricionales de esta comida usando cantidades estándar claras si falta algún matiz. Responde SOLO con JSON válido: {"name": string, "kcal": number, "pro": number, "fat": number}. Contexto: ${lastAiContext}`,
-          imageBase64: attachedPhoto?.base64 || null,
-          mimeType: attachedPhoto?.mimeType || 'image/jpeg',
+          prompt: `Estima los valores nutricionales de esta comida usando cantidades estándar claras si falta algún matiz.${getPantryContextText()} Responde SOLO con JSON válido: {"name": string, "kcal": number, "pro": number, "fat": number}. Contexto: ${lastAiContext}`,
+          images: attachedPhotos,
           jsonMode: true
         });
 
@@ -1193,9 +1412,8 @@
       statusEl.textContent = 'Afinando estimación...';
       try {
         const result = await callGemini({
-          prompt: `Actualiza esta estimación nutricional aplicando el nuevo matiz. Estimación actual: "${currentName}" (${currentKcal} kcal, ${currentPro}g proteína, ${currentFat}g grasas). Contexto previo: "${lastAiContext}". Nuevo matiz: "${matiz}". Responde SOLO con JSON válido: {"name": string, "kcal": number, "pro": number, "fat": number}.`,
-          imageBase64: attachedPhoto?.base64 || null,
-          mimeType: attachedPhoto?.mimeType || 'image/jpeg',
+          prompt: `Actualiza esta estimación nutricional aplicando el nuevo matiz.${getPantryContextText()} Estimación actual: "${currentName}" (${currentKcal} kcal, ${currentPro}g proteína, ${currentFat}g grasas). Contexto previo: "${lastAiContext}". Nuevo matiz: "${matiz}". Responde SOLO con JSON válido: {"name": string, "kcal": number, "pro": number, "fat": number}.`,
+          images: attachedPhotos,
           jsonMode: true
         });
         document.getElementById('preview-name').value = result.name || currentName;
@@ -1221,7 +1439,7 @@
       document.getElementById('meal-prompt').value = '';
       document.getElementById('refine-input').value = '';
       document.getElementById('ai-status').textContent = '';
-      clearPhoto();
+      clearMealPhotos();
       saveState();
       render();
     };
@@ -1294,7 +1512,7 @@
       msgEl.textContent = 'Calculando receta...';
       try {
         const res = await callGemini({
-          prompt: `Calcula kcal, proteína (g) y grasas (g) totales de esta receta/plato usando cantidades estándar claras si falta algún matiz: "${name} - ${ing}". Responde SOLO con JSON válido: {"kcal": number, "pro": number, "fat": number}.`,
+          prompt: `Calcula kcal, proteína (g) y grasas (g) totales de esta receta/plato usando cantidades estándar claras si falta algún matiz.${getPantryContextText()} Plato: "${name} - ${ing}". Responde SOLO con JSON válido: {"kcal": number, "pro": number, "fat": number}.`,
           jsonMode: true
         });
         document.getElementById('fixed-kcal').value = Math.round(Number(res.kcal) || 0);
@@ -1326,6 +1544,123 @@
       resetFixedForm();
       saveState();
       render();
+    };
+
+    // Despensa en 2.º plano (varias fotos: envase + tabla nutricional + nota)
+    document.getElementById('pantry-photo-input').onchange = async (e) => {
+      const files = e.target.files;
+      if (!files || !files.length) return;
+      for (const file of Array.from(files)) {
+        const info = await fileToBase64(file);
+        pantryPhotos.push(info);
+      }
+      e.target.value = '';
+      renderPantryPhotosPreview();
+      document.getElementById('pantry-status').textContent = '';
+    };
+
+    document.getElementById('clear-pantry-photos-btn').onclick = () => {
+      pantryPhotos = [];
+      document.getElementById('pantry-photo-input').value = '';
+      renderPantryPhotosPreview();
+    };
+
+    document.getElementById('save-pantry-btn').onclick = async () => {
+      const nameInput = document.getElementById('pantry-name-input');
+      const notesInput = document.getElementById('pantry-notes-input');
+      const statusEl = document.getElementById('pantry-status');
+
+      const rawName = nameInput.value.trim();
+      const notes = notesInput.value.trim();
+
+      if (!rawName && !pantryPhotos.length && !notes) {
+        statusEl.textContent = 'Pon el nombre, una nota o sube las fotos del envase y tabla nutricional.';
+        return;
+      }
+
+      statusEl.textContent = 'Leyendo fotos y guardando referencia en segundo plano...';
+      try {
+        const res = await callGemini({
+          prompt: `Extrae los datos nutricionales exactos de este producto habitual a partir de las fotos adjuntas (frente del envase y/o tabla nutricional) y de la nota del usuario. Indica en "basis" la referencia (ej.: "por 100g", "por unidad", o el peso total si el usuario lo aclaró). Responde SOLO con JSON válido: {"name": string, "basis": string, "kcal": number, "pro": number, "fat": number}. Nombre indicado: "${rawName || 'detectar en foto'}". Nota del usuario: "${notes || 'ninguna'}".`,
+          images: pantryPhotos,
+          jsonMode: true
+        });
+
+        const newItem = {
+          name: String(res.name || rawName || 'Producto habitual').trim(),
+          basis: String(res.basis || 'por 100g').trim(),
+          kcal: Math.round(Number(res.kcal) || 0),
+          pro: Math.round(Number(res.pro) || 0),
+          fat: Math.round(Number(res.fat) || 0)
+        };
+
+        state.sharedPantry = mergeUniquePantry(state.sharedPantry, [newItem]);
+
+        nameInput.value = '';
+        notesInput.value = '';
+        pantryPhotos = [];
+        document.getElementById('pantry-photo-input').value = '';
+        renderPantryPhotosPreview();
+        saveState();
+        renderPantrySection();
+        statusEl.textContent = `Guardado "${newItem.name}" en despensa (${newItem.kcal} kcal · ${newItem.pro}g P · ${newItem.fat}g G · ${newItem.basis}).`;
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    };
+
+    document.getElementById('toggle-pantry-list-btn').onclick = () => {
+      document.getElementById('pantry-list').classList.toggle('hidden');
+    };
+
+    document.getElementById('export-pantry-btn').onclick = () => {
+      const payload = {
+        type: 'nutriduo-pantry',
+        exportedAt: new Date().toISOString(),
+        pantry: state.sharedPantry
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nutriduo-despensa-${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('pantry-status').textContent = `Despensa exportada (${state.sharedPantry.length} productos).`;
+    };
+
+    document.getElementById('import-pantry-input').onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          let incoming = [];
+          if (Array.isArray(parsed)) incoming = parsed;
+          else if (Array.isArray(parsed.pantry)) incoming = parsed.pantry;
+          else if (Array.isArray(parsed.sharedPantry)) incoming = parsed.sharedPantry;
+          else if (parsed.profiles) {
+            incoming = [
+              ...(parsed.profiles.Raul?.pantry || []),
+              ...(parsed.profiles.Elena?.pantry || [])
+            ];
+          }
+          const normalized = normalizePantryList(incoming);
+          if (!normalized.length) {
+            document.getElementById('pantry-status').textContent = 'El archivo no contiene productos de despensa.';
+            return;
+          }
+          state.sharedPantry = mergeUniquePantry(state.sharedPantry, normalized);
+          saveState();
+          renderPantrySection();
+          document.getElementById('pantry-status').textContent = `Despensa importada (${state.sharedPantry.length} productos en total).`;
+        } catch {
+          document.getElementById('pantry-status').textContent = 'Archivo de despensa no válido.';
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
     };
 
     // Dashboard mensual navegación
@@ -1395,7 +1730,7 @@
 Objetivos diarios: ${profile.goals.kcal} kcal, ${profile.goals.pro}g proteína, ${profile.goals.fat}g grasas.
 Hoy (${state.date}) lleva: ${Math.round(sum.kcal)} kcal, ${Math.round(sum.pro)}g proteína, ${Math.round(sum.fat)}g grasas.
 Comidas de hoy: ${meals.map(m => `${m.name} (${m.kcal} kcal, ${m.pro}g P, ${m.fat}g G)`).join(', ') || 'ninguna'}.
-Historial reciente: ${historySummary}.
+Historial reciente: ${historySummary}.${getPantryContextText()}
 
 Dame en texto breve y claro (máximo 4 puntos concretos):
 1) Carencia o exceso principal.
@@ -1423,7 +1758,10 @@ Dame en texto breve y claro (máximo 4 puntos concretos):
       document.getElementById('goal-pro-input').value = profile.goals.pro;
       document.getElementById('goal-fat-input').value = profile.goals.fat;
       document.getElementById('test-key-result').classList.add('hidden');
+      document.getElementById('pantry-status').textContent = '';
       renderKeyStatus();
+      renderPantrySection();
+      renderPantryPhotosPreview();
       modal.classList.remove('hidden');
     };
 
@@ -1466,7 +1804,7 @@ Dame en texto breve y claro (máximo 4 puntos concretos):
       modal.classList.add('hidden');
     };
 
-    // Exportar / Importar JSON
+    // Exportar / Importar JSON completo (incluye despensa y ambos perfiles)
     document.getElementById('export-json-btn').onclick = () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1485,19 +1823,24 @@ Dame en texto breve y claro (máximo 4 puntos concretos):
         try {
           const imported = JSON.parse(String(reader.result || '{}'));
           if (imported.profiles) {
+            const raul = normalizeProfile(imported.profiles.Raul, state.profiles.Raul);
+            const elena = normalizeProfile(imported.profiles.Elena, state.profiles.Elena);
+            const shared = mergeUniquePantry(
+              normalizePantryList(imported.sharedPantry),
+              mergeUniquePantry(raul.pantry, elena.pantry)
+            );
             state = {
               ...state,
               ...imported,
-              profiles: {
-                Raul: normalizeProfile(imported.profiles.Raul, state.profiles.Raul),
-                Elena: normalizeProfile(imported.profiles.Elena, state.profiles.Elena)
-              }
+              sharedPantry: shared,
+              profiles: { Raul: raul, Elena: elena }
             };
             saveState();
             render();
           }
         } catch {
-          alert('El archivo JSON no es válido.');
+          const statusEl = document.getElementById('pantry-status');
+          if (statusEl) statusEl.textContent = 'El archivo JSON no es válido.';
         }
       };
       reader.readAsText(file);
