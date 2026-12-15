@@ -35,7 +35,7 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
   <div id="app" class="max-w-3xl mx-auto px-4 py-5 space-y-5">
-    <!-- Cabecera principal con estado de guardado, tema y ajustes -->
+    <!-- 1. Cabecera con indicador de guardado, selector de tema y botón de Ajustes -->
     <header id="header-bar" class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-300 dark:border-slate-800 pb-4">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xl">
@@ -62,7 +62,7 @@
       </div>
     </header>
 
-    <!-- Selector de perfil activo (Raul / Elena) y fecha -->
+    <!-- 2. Selector de perfil activo (Raul / Elena), fecha con botón Hoy y 4 subpestañas -->
     <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div id="profile-box" class="flex rounded-2xl p-1 border transition">
         <button id="tab-Raul" type="button" class="flex-1 py-2 rounded-xl text-sm font-semibold transition">
@@ -75,10 +75,12 @@
       <div id="date-box" class="flex items-center gap-2 px-3 py-2 rounded-2xl border transition">
         <span class="text-xs text-stone-500 dark:text-slate-400">Fecha:</span>
         <input id="date-input" type="date" class="bg-transparent text-sm font-medium flex-1 outline-none" />
+        <button id="today-btn" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-semibold">
+          Hoy
+        </button>
       </div>
     </section>
 
-    <!-- Subpestañas del perfil activo -->
     <nav id="subtab-box" class="grid grid-cols-4 gap-1.5 rounded-2xl p-1.5 border transition">
       <button id="subtab-registro" type="button" class="py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
         🍽️ Registro
@@ -94,7 +96,7 @@
       </button>
     </nav>
 
-    <!-- Resumen de macros diarios frente a objetivos -->
+    <!-- 3. Tarjetas de resumen diario de Calorías, Proteína y Grasas -->
     <section class="grid grid-cols-3 gap-3">
       <div class="card rounded-2xl p-4 border transition">
         <p class="text-xs text-stone-500 dark:text-slate-400">Calorías</p>
@@ -122,9 +124,9 @@
       </div>
     </section>
 
-    <!-- SUBPESTAÑA 1: REGISTRO -->
+    <!-- 4. SUBPESTAÑA REGISTRO -->
     <div id="view-registro" class="space-y-5">
-      <!-- Analizador con coincidencia local en despensa y respaldo IA -->
+      <!-- Analizador de comida con cálculo local en despensa y respaldo Gemini -->
       <section id="analyzer-section" class="card rounded-2xl p-4 border space-y-3 transition">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -162,13 +164,16 @@
           </button>
         </div>
 
-        <!-- Resultado editable, modo afinar y guardado rápido como plato fijo -->
+        <!-- Vista previa editable, afinar con IA, guardar en cajón eligiendo tipo y añadir al día -->
         <div id="ai-preview" class="hidden rounded-xl border subcard p-3 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <input id="preview-name" type="text" class="bg-transparent font-semibold text-sm outline-none flex-1 min-w-[160px]" />
-            <button id="save-as-fixed-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-medium">
-              + Guardar en cajón
-            </button>
+            <div class="flex items-center gap-1.5">
+              <select id="preview-drawer-select" aria-label="Elegir cajón" class="rounded-lg border card px-2 py-1 text-xs outline-none focus:border-emerald-500"></select>
+              <button id="save-as-fixed-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-medium whitespace-nowrap">
+                📁 Guardar en cajón
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2 text-xs">
@@ -186,7 +191,6 @@
             </label>
           </div>
 
-          <!-- Modo Afinar con matices adicionales -->
           <div class="pt-2 border-t border-stone-200 dark:border-slate-800 space-y-2">
             <p class="text-xs font-medium text-stone-500 dark:text-slate-400">Afinar con IA (ej.: "eran 2 lonchas", "pesaba unos 200g", "sin aceite"):</p>
             <div class="flex gap-2">
@@ -222,7 +226,6 @@
           </div>
         </div>
 
-        <!-- Formulario para crear nuevo cajón -->
         <div id="drawer-form" class="hidden rounded-xl border subcard p-3 flex flex-wrap gap-2 items-center">
           <input id="new-drawer-name" type="text" placeholder="Nombre del cajón (ej.: Desayuno, Comidas, Cenas, Snacks)" class="flex-1 min-w-[180px] rounded-lg border card px-3 py-2 text-sm outline-none focus:border-emerald-500" />
           <button id="create-drawer-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
@@ -230,23 +233,45 @@
           </button>
         </div>
 
-        <!-- Formulario para crear o editar plato fijo -->
+        <!-- Formulario de creación/edición de plato fijo con soporte de foto -->
         <div id="fixed-form" class="hidden rounded-xl border subcard p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <span id="fixed-form-title" class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Nuevo plato fijo</span>
             <button id="cancel-fixed-btn" type="button" class="text-xs text-stone-500 dark:text-slate-400 hover:underline">Cancelar</button>
           </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input id="fixed-name" type="text" placeholder="Nombre del plato (ej.: Lentejas caseras)" class="rounded-lg border card px-3 py-2 text-sm outline-none focus:border-emerald-500" />
             <select id="fixed-drawer-select" class="rounded-lg border card px-3 py-2 text-sm outline-none focus:border-emerald-500"></select>
           </div>
+
+          <!-- Adjuntar foto al plato fijo -->
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border card p-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/25">
+                📷 Foto cámara
+                <input id="fixed-camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
+              </label>
+              <label class="cursor-pointer px-2.5 py-1.5 rounded-lg border subcard text-xs font-medium hover:opacity-90">
+                🖼️ Galería
+                <input id="fixed-gallery-input" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="fixed-photo-preview-wrap" class="hidden flex items-center gap-2">
+              <img id="fixed-photo-thumb" src="" alt="Foto del plato" class="w-12 h-12 rounded-lg object-cover border border-stone-300 dark:border-slate-700" />
+              <button id="remove-fixed-photo-btn" type="button" class="text-xs text-rose-500 hover:underline">Quitar foto</button>
+            </div>
+          </div>
+
           <textarea id="fixed-ingredients" rows="2" placeholder="Ingredientes con cantidades (ej.: 150g lentejas, 50 ml tomate frito, pimiento verde, 2 zanahorias, 1 cucharada sopera de aceite)" class="w-full rounded-lg border card px-3 py-2 text-sm outline-none focus:border-emerald-500"></textarea>
+
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button id="calc-fixed-ai-btn" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
               ✨ Calcular con IA
             </button>
             <span id="fixed-ai-msg" class="text-xs text-stone-500 dark:text-slate-400"></span>
           </div>
+
           <div class="grid grid-cols-3 gap-2 text-xs">
             <label class="space-y-1">
               <span class="text-stone-500 dark:text-slate-400">Kcal</span>
@@ -261,6 +286,7 @@
               <input id="fixed-fat" type="number" placeholder="0" class="w-full rounded-lg border card px-2 py-1.5" />
             </label>
           </div>
+
           <div class="flex justify-end pt-1">
             <button id="save-fixed-btn" type="button" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">
               Guardar plato
@@ -268,7 +294,6 @@
           </div>
         </div>
 
-        <!-- Filtros de cajón y contenedores renderizados -->
         <div class="flex flex-wrap items-center gap-2 pt-1">
           <span class="text-xs text-stone-500 dark:text-slate-400">Ver cajón:</span>
           <div id="drawer-filter-pills" class="flex flex-wrap gap-1.5"></div>
@@ -277,14 +302,17 @@
         <div id="drawers-container" class="space-y-3"></div>
       </section>
 
-      <!-- Comidas registradas en la fecha seleccionada -->
+      <!-- Comidas registradas del día (con opción directa de Guardar en cajón eligiendo tipo) -->
       <section class="card rounded-2xl p-4 border space-y-3 transition">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Comidas del día</h2>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">Comidas del día</h2>
+          <span id="meals-saved-toast" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium"></span>
+        </div>
         <div id="meals-list" class="space-y-2"></div>
       </section>
     </div>
 
-    <!-- SUBPESTAÑA 2: DESPENSA HABITUAL -->
+    <!-- 5. SUBPESTAÑA DESPENSA COMPARTIDA -->
     <div id="view-despensa" class="hidden space-y-5">
       <section class="card rounded-2xl p-4 border space-y-3 transition">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -308,7 +336,6 @@
           </div>
         </div>
 
-        <!-- Alta o edición de producto habitual -->
         <div class="rounded-xl border subcard p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <span id="pantry-form-title" class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Nuevo producto de despensa</span>
@@ -360,7 +387,6 @@
           <div id="pantry-status" class="text-xs text-stone-500 dark:text-slate-400"></div>
         </div>
 
-        <!-- Buscador y lista de productos guardados -->
         <div class="space-y-2.5 pt-1">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-slate-400">Productos en tu despensa</h3>
@@ -371,7 +397,7 @@
       </section>
     </div>
 
-    <!-- SUBPESTAÑA 3: DASHBOARD CON ANILLOS DE PROGRESO -->
+    <!-- 6. SUBPESTAÑA DASHBOARD MENSUAL CON 3 ANILLOS CONCÉNTRICOS POR DÍA -->
     <div id="view-dashboard" class="hidden space-y-5">
       <section class="card rounded-2xl p-4 border space-y-3 transition">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -388,7 +414,6 @@
           </div>
         </div>
 
-        <!-- Leyenda de los 3 anillos concéntricos -->
         <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border subcard px-3 py-2 text-[11px]">
           <div class="flex flex-wrap items-center gap-3">
             <span class="inline-flex items-center gap-1.5 font-medium">
@@ -446,7 +471,7 @@
       </section>
     </div>
 
-    <!-- SUBPESTAÑA 4: CONSEJOS Y CARENCIAS -->
+    <!-- 7. SUBPESTAÑA CONSEJOS Y CARENCIAS -->
     <div id="view-consejos" class="hidden space-y-5">
       <section class="card rounded-2xl p-4 border space-y-4 transition">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -474,7 +499,30 @@
     </div>
   </div>
 
-  <!-- Modal de Ajustes -->
+  <!-- 8. MODAL DE CONFIRMACIÓN EXPLÍCITA (EVITA BORRADOS ACCIDENTALES DE PLATOS Y CAJONES) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="card border rounded-2xl max-w-sm w-full p-5 space-y-4 transition">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-500 flex items-center justify-center text-lg shrink-0">
+          ⚠️
+        </div>
+        <div class="space-y-1">
+          <h3 id="confirm-modal-title" class="text-base font-bold">¿Confirmar eliminación?</h3>
+          <p id="confirm-modal-desc" class="text-xs text-stone-500 dark:text-slate-400 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl border subcard text-xs font-semibold hover:opacity-90">
+          Cancelar
+        </button>
+        <button id="confirm-accept-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold">
+          Sí, borrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. MODAL DE AJUSTES Y COPIA DE SEGURIDAD COMPLETA (JSON) -->
   <div id="settings-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
     <div class="card border rounded-2xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto transition">
       <div class="flex items-center justify-between">
@@ -482,7 +530,7 @@
         <button id="close-settings" type="button" class="text-stone-500 dark:text-slate-400 hover:opacity-80 text-xl leading-none">✕</button>
       </div>
 
-      <!-- Configuración de API Key de Gemini -->
+      <!-- API Key de Gemini -->
       <div class="rounded-xl border subcard p-3 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">API Key de Gemini</span>
@@ -536,6 +584,7 @@
             <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
           </label>
         </div>
+        <p id="backup-status-msg" class="text-[11px] text-stone-500 dark:text-slate-400"></p>
       </div>
 
       <button id="save-settings-btn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">
@@ -547,7 +596,7 @@
   <script>
     // Constantes de configuración y almacenamiento local
     const MODEL_ID = 'gemini-3.5-flash-lite';
-    const STORAGE_KEY = 'nutriduo_data_v12';
+    const STORAGE_KEY = 'nutriduo_data_v13';
     const KEY_STORAGE = 'nutriduo_gemini_api_key';
 
     // Devuelve la fecha actual en formato YYYY-MM-DD según zona horaria local
@@ -559,7 +608,7 @@
       return `${y}-${m}-${d}`;
     }
 
-    // Estructura inicial por perfil
+    // Estructura por defecto para cada perfil
     function defaultProfileData(kcal, pro, fat) {
       return {
         activeSubtab: 'registro',
@@ -571,7 +620,7 @@
       };
     }
 
-    // Estado global inicial de la aplicación
+    // Estado inicial de toda la aplicación
     function defaultState() {
       const now = new Date();
       const today = todayStr();
@@ -592,12 +641,106 @@
       };
     }
 
+    let lastKnownToday = todayStr();
     let state = loadState();
     let attachedPhotos = [];
     let pantryPhotos = [];
+    let fixedDishPhoto = null;
     let lastAiContext = '';
     let editingFixedIndex = null;
     let editingPantryIndex = null;
+    let pendingConfirmAction = null;
+
+    // Abre el modal de confirmación explícita para acciones destructivas
+    function openConfirmModal(title, description, onConfirm) {
+      document.getElementById('confirm-modal-title').textContent = title;
+      document.getElementById('confirm-modal-desc').textContent = description;
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    document.getElementById('confirm-cancel-btn').onclick = closeConfirmModal;
+    document.getElementById('confirm-accept-btn').onclick = () => {
+      const action = pendingConfirmAction;
+      closeConfirmModal();
+      if (typeof action === 'function') action();
+    };
+
+    // Comprime y redimensiona una imagen en canvas para almacenarla de forma ligera en localStorage
+    function compressImageFile(file, maxSide = 480, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let w = img.width || maxSide;
+            let h = img.height || maxSide;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) {
+                h = Math.round((h * maxSide) / w);
+                w = maxSide;
+              } else {
+                w = Math.round((w * maxSide) / h);
+                h = maxSide;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({
+              base64: dataUrl.split(',')[1] || '',
+              mimeType: 'image/jpeg',
+              dataUrl,
+              name: file.name || 'plato.jpg'
+            });
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Comprime un dataUrl ya existente (ej. al guardar en cajón desde la previsualización)
+    function compressDataUrl(dataUrl, maxSide = 480, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!dataUrl) {
+          resolve('');
+          return;
+        }
+        const img = new Image();
+        img.onerror = () => resolve('');
+        img.onload = () => {
+          let w = img.width || maxSide;
+          let h = img.height || maxSide;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = dataUrl;
+      });
+    }
 
     // Normaliza texto para comparaciones sin tildes, mayúsculas ni puntuación extra
     function normalizeText(str) {
@@ -610,7 +753,6 @@
         .trim();
     }
 
-    // Normaliza elementos de la despensa
     function normalizePantryList(arr) {
       if (!Array.isArray(arr)) return [];
       return arr.map(item => ({
@@ -623,7 +765,26 @@
       }));
     }
 
-    // Normaliza y sanea la estructura de cada perfil
+    function normalizeMealsByDate(rawMealsByDate) {
+      const result = {};
+      if (!rawMealsByDate || typeof rawMealsByDate !== 'object') return result;
+
+      Object.keys(rawMealsByDate).forEach(dateKey => {
+        const list = rawMealsByDate[dateKey];
+        if (!Array.isArray(list)) return;
+        result[dateKey] = list.map((m, idx) => ({
+          id: m && m.id !== undefined ? m.id : `${dateKey}-${idx}-${Math.random()}`,
+          name: String(m?.name || 'Comida').trim(),
+          kcal: Number(m?.kcal) || 0,
+          pro: Number(m?.pro) || 0,
+          fat: Number(m?.fat) || 0,
+          photo: typeof m?.photo === 'string' ? m.photo : ''
+        }));
+      });
+
+      return result;
+    }
+
     function normalizeProfile(rawP, fallback) {
       const p = rawP || {};
       const drawers = Array.isArray(p.drawers) && p.drawers.length
@@ -631,12 +792,13 @@
         : ['Desayuno', 'Comidas', 'Cenas', 'Snacks'];
       const fixedDishes = Array.isArray(p.fixedDishes)
         ? p.fixedDishes.map(d => ({
-            name: d.name || 'Plato',
-            drawer: drawers.includes(d.drawer) ? d.drawer : drawers[0],
-            ingredients: d.ingredients || '',
-            kcal: Number(d.kcal) || 0,
-            pro: Number(d.pro) || 0,
-            fat: Number(d.fat) || 0
+            name: String(d?.name || 'Plato').trim(),
+            drawer: drawers.includes(d?.drawer) ? d.drawer : drawers[0],
+            ingredients: String(d?.ingredients || ''),
+            kcal: Number(d?.kcal) || 0,
+            pro: Number(d?.pro) || 0,
+            fat: Number(d?.fat) || 0,
+            photo: typeof d?.photo === 'string' ? d.photo : ''
           }))
         : [];
       const subtab = ['registro', 'despensa', 'dashboard', 'consejos'].includes(p.activeSubtab)
@@ -648,11 +810,10 @@
         drawers,
         fixedDishes,
         pantry: normalizePantryList(p.pantry),
-        mealsByDate: p.mealsByDate && typeof p.mealsByDate === 'object' ? p.mealsByDate : {}
+        mealsByDate: normalizeMealsByDate(p.mealsByDate)
       };
     }
 
-    // Combina listas de despensa evitando duplicados por nombre normalizado
     function mergeUniquePantry(targetList, incomingList) {
       const map = new Map();
       targetList.forEach(item => map.set(normalizeText(item.name), item));
@@ -660,10 +821,40 @@
       return Array.from(map.values());
     }
 
-    // Carga el estado guardado desde localStorage con compatibilidad hacia versiones anteriores
+    // Construye el estado inicializando SIEMPRE la fecha y mes al día real actual
+    function buildStateFromRaw(parsed, currentBase) {
+      const base = currentBase || defaultState();
+      const now = new Date();
+      const today = todayStr();
+      const raul = normalizeProfile(parsed?.profiles?.Raul, base.profiles.Raul);
+      const elena = normalizeProfile(parsed?.profiles?.Elena, base.profiles.Elena);
+      const shared = mergeUniquePantry(
+        normalizePantryList(parsed?.sharedPantry),
+        mergeUniquePantry(raul.pantry, elena.pantry)
+      );
+      raul.pantry = [...shared];
+      elena.pantry = [...shared];
+
+      const activeProfile = parsed?.activeProfile === 'Elena' ? 'Elena' : 'Raul';
+
+      return {
+        activeProfile,
+        date: today,
+        detailDate: today,
+        showDetailPanel: parsed?.showDetailPanel !== undefined ? Boolean(parsed.showDetailPanel) : true,
+        viewYear: now.getFullYear(),
+        viewMonth: now.getMonth(),
+        selectedDrawer: parsed?.selectedDrawer || 'ALL',
+        darkMode: parsed?.darkMode !== undefined ? Boolean(parsed.darkMode) : true,
+        sharedPantry: shared,
+        profiles: { Raul: raul, Elena: elena }
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('nutriduo_data_v12')
           || localStorage.getItem('nutriduo_data_v11')
           || localStorage.getItem('nutriduo_data_v10')
           || localStorage.getItem('nutriduo_data_v9')
@@ -674,35 +865,13 @@
         const base = defaultState();
         if (!raw) return base;
         const parsed = JSON.parse(raw);
-        const now = new Date();
-        const activeDate = parsed.date || todayStr();
-        const raul = normalizeProfile(parsed.profiles?.Raul, base.profiles.Raul);
-        const elena = normalizeProfile(parsed.profiles?.Elena, base.profiles.Elena);
-        const shared = mergeUniquePantry(
-          normalizePantryList(parsed.sharedPantry),
-          mergeUniquePantry(raul.pantry, elena.pantry)
-        );
-        raul.pantry = [...shared];
-        elena.pantry = [...shared];
-        return {
-          activeProfile: parsed.activeProfile === 'Elena' ? 'Elena' : 'Raul',
-          date: activeDate,
-          detailDate: parsed.detailDate || activeDate,
-          showDetailPanel: parsed.showDetailPanel !== undefined ? Boolean(parsed.showDetailPanel) : true,
-          viewYear: typeof parsed.viewYear === 'number' ? parsed.viewYear : now.getFullYear(),
-          viewMonth: typeof parsed.viewMonth === 'number' ? parsed.viewMonth : now.getMonth(),
-          selectedDrawer: parsed.selectedDrawer || 'ALL',
-          darkMode: parsed.darkMode !== undefined ? Boolean(parsed.darkMode) : true,
-          sharedPantry: shared,
-          profiles: { Raul: raul, Elena: elena }
-        };
+        return buildStateFromRaw(parsed, base);
       } catch (err) {
-        console.error('Error al cargar estado de NutriDúo:', err);
+        console.error('Error al cargar el estado de NutriDúo:', err);
         return defaultState();
       }
     }
 
-    // Guarda el estado actual y muestra el indicador visual
     function saveState() {
       try {
         state.profiles.Raul.pantry = [...state.sharedPantry];
@@ -714,11 +883,34 @@
         clearTimeout(window.__saveBadgeTimer);
         window.__saveBadgeTimer = setTimeout(() => badge.classList.add('opacity-60'), 1200);
       } catch (err) {
-        console.error('Error al guardar estado:', err);
+        console.error('Error al guardar el estado:', err);
       }
     }
 
-    // Obtiene o guarda la API Key de Gemini
+    // Actualiza automáticamente al nuevo día si cambia la medianoche o al volver a enfocar la pestaña
+    function syncAutoTodayIfRollover() {
+      const currentToday = todayStr();
+      if (currentToday !== lastKnownToday) {
+        const wasOnPreviousToday = state.date === lastKnownToday;
+        lastKnownToday = currentToday;
+        if (wasOnPreviousToday) {
+          const now = new Date();
+          state.date = currentToday;
+          state.detailDate = currentToday;
+          state.viewYear = now.getFullYear();
+          state.viewMonth = now.getMonth();
+          saveState();
+          render();
+        }
+      }
+    }
+
+    setInterval(syncAutoTodayIfRollover, 60000);
+    window.addEventListener('focus', syncAutoTodayIfRollover);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncAutoTodayIfRollover();
+    });
+
     function getApiKey() {
       try {
         return (localStorage.getItem(KEY_STORAGE) || '').trim();
@@ -750,7 +942,6 @@
       }
     }
 
-    // Formatea los productos de la despensa para incluirlos como contexto en llamadas a Gemini
     function getPantryContextText() {
       if (!state.sharedPantry || !state.sharedPantry.length) return '';
       const lines = state.sharedPantry.map(p =>
@@ -759,7 +950,6 @@
       return `\nDespensa habitual de referencia del hogar (úsala por defecto cuando el plato o ingrediente coincida, ajustando cantidades según la ración):\n${lines.join('\n')}`;
     }
 
-    // Resuelve en local (0 peticiones IA) si el texto coincide con productos de la despensa
     function matchPantryLocally(rawPrompt) {
       if (!state.sharedPantry || !state.sharedPantry.length) return null;
       const clean = normalizeText(rawPrompt);
@@ -845,7 +1035,6 @@
       };
     }
 
-    // Aplica el tema claro/oscuro a todos los contenedores de la interfaz
     function applyTheme() {
       document.documentElement.classList.toggle('dark', state.darkMode);
       if (state.darkMode) {
@@ -883,14 +1072,12 @@
       });
     }
 
-    // Devuelve el perfil activo asegurando el array de comidas de la fecha seleccionada
     function getCurrentProfile() {
       const p = state.profiles[state.activeProfile];
       if (!p.mealsByDate[state.date]) p.mealsByDate[state.date] = [];
       return p;
     }
 
-    // Realiza la petición a la API REST de Gemini
     async function callGemini({ prompt, images = [], jsonMode = true }) {
       const apiKey = getApiKey();
       if (!apiKey) throw new Error('No hay ninguna API Key guardada. Entra en Ajustes y pégala.');
@@ -931,7 +1118,6 @@
       }
     }
 
-    // Convierte un archivo de imagen a base64 y dataUrl
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -949,7 +1135,6 @@
       });
     }
 
-    // Renderiza miniaturas de fotos adjuntas al analizar comida
     function renderMealPhotosPreview() {
       const wrap = document.getElementById('photo-preview-wrap');
       const grid = document.getElementById('photo-thumbs-grid');
@@ -995,7 +1180,25 @@
       renderMealPhotosPreview();
     }
 
-    // Renderiza miniaturas de fotos en la subpestaña Despensa
+    // Gestión de foto en el formulario de plato fijo
+    function renderFixedDishPhotoPreview() {
+      const wrap = document.getElementById('fixed-photo-preview-wrap');
+      const img = document.getElementById('fixed-photo-thumb');
+      if (fixedDishPhoto && fixedDishPhoto.dataUrl) {
+        img.src = fixedDishPhoto.dataUrl;
+        wrap.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+      }
+    }
+
+    async function handleFixedDishPhotoFile(file) {
+      if (!file) return;
+      fixedDishPhoto = await compressImageFile(file, 480, 0.72);
+      renderFixedDishPhotoPreview();
+    }
+
     function renderPantryPhotosPreview() {
       const wrap = document.getElementById('pantry-photos-preview');
       const grid = document.getElementById('pantry-photos-grid');
@@ -1040,7 +1243,6 @@
       renderPantryPhotosPreview();
     }
 
-    // Renderiza la lista de productos de la subpestaña Despensa
     function renderPantrySection() {
       const count = state.sharedPantry.length;
       document.getElementById('pantry-count-badge').textContent = `${count} ${count === 1 ? 'guardado' : 'guardados'}`;
@@ -1082,7 +1284,7 @@
           });
           saveState();
           render();
-          document.getElementById('pantry-status').textContent = `Añadido "${item.name}" al registro de hoy (${state.date}).`;
+          document.getElementById('pantry-status').textContent = `Añadido "${item.name}" al registro (${state.date}).`;
         };
         row.querySelector('.edit-pantry').onclick = () => {
           editingPantryIndex = idx;
@@ -1098,10 +1300,16 @@
           document.getElementById('view-despensa').scrollIntoView({ behavior: 'smooth', block: 'start' });
         };
         row.querySelector('.del-pantry').onclick = () => {
-          state.sharedPantry.splice(idx, 1);
-          if (editingPantryIndex === idx) resetPantryForm();
-          saveState();
-          renderPantrySection();
+          openConfirmModal(
+            `¿Borrar "${item.name}" de la despensa?`,
+            'Se eliminará este producto habitual de la despensa compartida.',
+            () => {
+              state.sharedPantry.splice(idx, 1);
+              if (editingPantryIndex === idx) resetPantryForm();
+              saveState();
+              renderPantrySection();
+            }
+          );
         };
         listEl.appendChild(row);
       });
@@ -1117,12 +1325,26 @@
       document.getElementById('fixed-pro').value = dish.pro;
       document.getElementById('fixed-fat').value = dish.fat;
       document.getElementById('fixed-ai-msg').textContent = '';
+
+      if (dish.photo) {
+        fixedDishPhoto = {
+          base64: dish.photo.split(',')[1] || '',
+          mimeType: 'image/jpeg',
+          dataUrl: dish.photo,
+          name: `${dish.name}.jpg`
+        };
+      } else {
+        fixedDishPhoto = null;
+      }
+      renderFixedDishPhotoPreview();
+
       document.getElementById('fixed-form').classList.remove('hidden');
       document.getElementById('fixed-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function resetFixedForm() {
       editingFixedIndex = null;
+      fixedDishPhoto = null;
       document.getElementById('fixed-form-title').textContent = 'Nuevo plato fijo';
       document.getElementById('fixed-name').value = '';
       document.getElementById('fixed-ingredients').value = '';
@@ -1130,19 +1352,36 @@
       document.getElementById('fixed-pro').value = '';
       document.getElementById('fixed-fat').value = '';
       document.getElementById('fixed-ai-msg').textContent = '';
+      document.getElementById('fixed-camera-input').value = '';
+      document.getElementById('fixed-gallery-input').value = '';
+      renderFixedDishPhotoPreview();
       document.getElementById('fixed-form').classList.add('hidden');
     }
 
-    // Renderiza cajones y platos fijos del perfil activo
-    function renderDrawersAndFixed(profile, meals) {
-      const selectEl = document.getElementById('fixed-drawer-select');
+    function populateDrawerSelect(selectEl, drawers, preferredDrawer) {
+      if (!selectEl) return;
+      const prevVal = selectEl.value;
       selectEl.innerHTML = '';
-      profile.drawers.forEach(d => {
+      drawers.forEach(d => {
         const opt = document.createElement('option');
         opt.value = d;
         opt.textContent = d;
         selectEl.appendChild(opt);
       });
+      if (preferredDrawer && drawers.includes(preferredDrawer)) {
+        selectEl.value = preferredDrawer;
+      } else if (prevVal && drawers.includes(prevVal)) {
+        selectEl.value = prevVal;
+      }
+    }
+
+    function renderDrawersAndFixed(profile, meals) {
+      populateDrawerSelect(document.getElementById('fixed-drawer-select'), profile.drawers);
+      populateDrawerSelect(
+        document.getElementById('preview-drawer-select'),
+        profile.drawers,
+        state.selectedDrawer !== 'ALL' ? state.selectedDrawer : profile.drawers[0]
+      );
 
       if (state.selectedDrawer !== 'ALL' && !profile.drawers.includes(state.selectedDrawer)) {
         state.selectedDrawer = 'ALL';
@@ -1194,16 +1433,24 @@
         if (profile.drawers.length > 1) {
           const delDrawerBtn = document.createElement('button');
           delDrawerBtn.type = 'button';
-          delDrawerBtn.className = 'text-[11px] text-rose-500 hover:underline';
+          delDrawerBtn.className = 'text-[11px] px-2 py-0.5 rounded-md border border-rose-500/30 text-rose-500 hover:bg-rose-500/10';
           delDrawerBtn.textContent = 'Borrar cajón';
           delDrawerBtn.onclick = () => {
-            profile.drawers = profile.drawers.filter(d => d !== drawerName);
-            const fallback = profile.drawers[0];
-            profile.fixedDishes.forEach(dish => {
-              if (dish.drawer === drawerName) dish.drawer = fallback;
-            });
-            saveState();
-            render();
+            openConfirmModal(
+              `¿Borrar el cajón "${drawerName}"?`,
+              dishes.length
+                ? `Este cajón tiene ${dishes.length} plato(s). Si confirmas, el cajón desaparecerá y sus platos se moverán a "${profile.drawers.find(d => d !== drawerName)}".`
+                : 'Se eliminará este cajón vacío de tu perfil.',
+              () => {
+                profile.drawers = profile.drawers.filter(d => d !== drawerName);
+                const fallback = profile.drawers[0];
+                profile.fixedDishes.forEach(dish => {
+                  if (dish.drawer === drawerName) dish.drawer = fallback;
+                });
+                saveState();
+                render();
+              }
+            );
           };
           header.appendChild(delDrawerBtn);
         }
@@ -1226,13 +1473,23 @@
 
             const addBtn = document.createElement('button');
             addBtn.type = 'button';
-            addBtn.className = 'text-left flex-1 min-w-0';
+            addBtn.className = 'text-left flex-1 min-w-0 flex items-center gap-2.5';
             addBtn.innerHTML = `
-              <p class="text-xs font-semibold truncate">+ ${dish.name}</p>
-              <p class="text-[11px] text-stone-500 dark:text-slate-400">${dish.kcal} kcal · ${dish.pro}g P · ${dish.fat}g G</p>
+              ${dish.photo ? `<img src="${dish.photo}" alt="${dish.name}" class="w-11 h-11 rounded-lg object-cover border border-stone-300 dark:border-slate-700 shrink-0" />` : ''}
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-semibold truncate">+ ${dish.name}</p>
+                <p class="text-[11px] text-stone-500 dark:text-slate-400">${dish.kcal} kcal · ${dish.pro}g P · ${dish.fat}g G</p>
+              </div>
             `;
             addBtn.onclick = () => {
-              meals.push({ id: Date.now() + Math.random(), name: dish.name, kcal: dish.kcal, pro: dish.pro, fat: dish.fat });
+              meals.push({
+                id: Date.now() + Math.random(),
+                name: dish.name,
+                kcal: dish.kcal,
+                pro: dish.pro,
+                fat: dish.fat,
+                photo: dish.photo || ''
+              });
               saveState();
               render();
             };
@@ -1242,20 +1499,27 @@
 
             const editBtn = document.createElement('button');
             editBtn.type = 'button';
-            editBtn.className = 'text-[11px] px-2 py-0.5 rounded-md border subcard hover:opacity-85';
+            editBtn.className = 'text-[11px] px-2 py-1 rounded-md border subcard hover:opacity-85';
             editBtn.textContent = 'Editar';
             editBtn.onclick = () => openFixedFormForEdit(profile, dish, realIndex);
 
             const rmBtn = document.createElement('button');
             rmBtn.type = 'button';
-            rmBtn.className = 'text-xs text-stone-400 hover:text-rose-500 px-1';
+            rmBtn.className = 'text-[11px] px-2 py-1 rounded-md border border-rose-500/30 text-rose-500 hover:bg-rose-500/10';
             rmBtn.title = 'Eliminar plato fijo';
-            rmBtn.textContent = '✕';
+            rmBtn.textContent = 'Borrar';
             rmBtn.onclick = () => {
-              if (realIndex !== -1) profile.fixedDishes.splice(realIndex, 1);
-              if (editingFixedIndex === realIndex) resetFixedForm();
-              saveState();
-              render();
+              openConfirmModal(
+                `¿Borrar "${dish.name}"?`,
+                `Este plato fijo se eliminará del cajón "${dish.drawer}".`,
+                () => {
+                  const idxNow = profile.fixedDishes.indexOf(dish);
+                  if (idxNow !== -1) profile.fixedDishes.splice(idxNow, 1);
+                  if (editingFixedIndex === idxNow) resetFixedForm();
+                  saveState();
+                  render();
+                }
+              );
             };
 
             actionsWrap.appendChild(editBtn);
@@ -1272,7 +1536,7 @@
       });
     }
 
-    // Genera el SVG con 3 anillos concéntricos por día (Kcal exterior, Proteína medio, Grasas interior)
+    // Genera 3 anillos concéntricos SVG por día (Kcal exterior, Proteína medio, Grasas interior)
     function buildDayRingsSvg(kcalPct, proPct, fatPct, hasMeals) {
       const size = 40;
       const cx = 20;
@@ -1323,7 +1587,6 @@
       return { label: 'Bajo', cls: 'opacity-70' };
     }
 
-    // Renderiza el panel de detalle del día seleccionado en el Dashboard
     function renderDayDetailPanel(profile) {
       const panel = document.getElementById('calendar-day-detail');
       if (!state.showDetailPanel) {
@@ -1381,15 +1644,38 @@
 
       dayMeals.forEach((m, idx) => {
         const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 rounded-lg border card px-3 py-2 text-xs';
+        row.className = 'flex flex-wrap items-center justify-between gap-2 rounded-lg border card px-3 py-2 text-xs';
+        const drawerOptions = profile.drawers.map(d => `<option value="${d}">${d}</option>`).join('');
         row.innerHTML = `
-          <div>
-            <p class="font-semibold">${m.name}</p>
-            <p class="text-[11px] text-stone-500 dark:text-slate-400">${m.kcal} kcal · ${m.pro}g P · ${m.fat}g G</p>
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            ${m.photo ? `<img src="${m.photo}" alt="${m.name}" class="w-9 h-9 rounded-md object-cover border border-stone-300 dark:border-slate-700 shrink-0" />` : ''}
+            <div class="min-w-0">
+              <p class="font-semibold truncate">${m.name}</p>
+              <p class="text-[11px] text-stone-500 dark:text-slate-400">${m.kcal} kcal · ${m.pro}g P · ${m.fat}g G</p>
+            </div>
           </div>
-          <button type="button" class="text-rose-500 hover:underline">Borrar</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <select class="detail-drawer-sel rounded-md border subcard px-1.5 py-1 text-[11px] outline-none">${drawerOptions}</select>
+            <button type="button" class="detail-save-drawer text-[11px] px-2 py-1 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-medium">📁 Cajón</button>
+            <button type="button" class="detail-del-meal text-rose-500 hover:underline px-1">Borrar</button>
+          </div>
         `;
-        row.querySelector('button').onclick = () => {
+        row.querySelector('.detail-save-drawer').onclick = () => {
+          const chosenDrawer = row.querySelector('.detail-drawer-sel').value || profile.drawers[0] || 'Comidas';
+          profile.fixedDishes.push({
+            name: m.name,
+            drawer: chosenDrawer,
+            ingredients: '',
+            kcal: Number(m.kcal) || 0,
+            pro: Number(m.pro) || 0,
+            fat: Number(m.fat) || 0,
+            photo: m.photo || ''
+          });
+          saveState();
+          render();
+          document.getElementById('detail-date-summary').textContent = `✓ Guardado "${m.name}" en el cajón "${chosenDrawer}".`;
+        };
+        row.querySelector('.detail-del-meal').onclick = () => {
           dayMeals.splice(idx, 1);
           saveState();
           render();
@@ -1398,7 +1684,6 @@
       });
     }
 
-    // Renderiza el calendario mensual con anillos y estadísticas resumidas
     function renderDashboard(profile) {
       const year = state.viewYear;
       const month = state.viewMonth;
@@ -1469,7 +1754,6 @@
       renderDayDetailPanel(profile);
     }
 
-    // Renderiza recomendaciones automáticas y carencias según el día y tendencia reciente
     function renderConsejos(profile, todaySum) {
       document.getElementById('advice-profile-name').textContent = state.activeProfile;
       const g = profile.goals;
@@ -1567,7 +1851,6 @@
       });
     }
 
-    // Renderizado principal de la aplicación
     function render() {
       applyTheme();
       const profile = getCurrentProfile();
@@ -1581,6 +1864,8 @@
         : 'flex-1 py-2 rounded-xl text-sm font-semibold opacity-70 transition';
 
       document.getElementById('date-input').value = state.date;
+      const isToday = state.date === todayStr();
+      document.getElementById('today-btn').classList.toggle('hidden', isToday);
 
       const subtabs = ['registro', 'despensa', 'dashboard', 'consejos'];
       subtabs.forEach(st => {
@@ -1620,17 +1905,55 @@
       if (!meals.length) {
         mealsEl.innerHTML = '<p class="text-xs text-stone-500 dark:text-slate-400">Sin comidas registradas en esta fecha.</p>';
       } else {
+        const defaultDrawer = state.selectedDrawer !== 'ALL' && profile.drawers.includes(state.selectedDrawer)
+          ? state.selectedDrawer
+          : (profile.drawers[0] || 'Comidas');
+        const drawerOptionsHtml = profile.drawers
+          .map(d => `<option value="${d}" ${d === defaultDrawer ? 'selected' : ''}>${d}</option>`)
+          .join('');
+
         meals.forEach((m, i) => {
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 rounded-xl border subcard px-3 py-2.5 text-sm';
+          row.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl border subcard px-3 py-2.5 text-sm';
           row.innerHTML = `
-            <div>
-              <p class="font-medium">${m.name}</p>
-              <p class="text-xs text-stone-500 dark:text-slate-400">${m.kcal} kcal · ${m.pro}g proteína · ${m.fat}g grasas</p>
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              ${m.photo ? `<img src="${m.photo}" alt="${m.name}" class="w-10 h-10 rounded-lg object-cover border border-stone-300 dark:border-slate-700 shrink-0" />` : ''}
+              <div class="min-w-0">
+                <p class="font-medium truncate">${m.name}</p>
+                <p class="text-xs text-stone-500 dark:text-slate-400">${m.kcal} kcal · ${m.pro}g proteína · ${m.fat}g grasas</p>
+              </div>
             </div>
-            <button type="button" class="text-xs text-rose-500 hover:underline">Eliminar</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <select aria-label="Tipo de cajón" class="meal-drawer-select rounded-lg border card px-2 py-1 text-xs outline-none focus:border-emerald-500">
+                ${drawerOptionsHtml}
+              </select>
+              <button type="button" class="save-meal-drawer-btn text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-medium hover:bg-emerald-500/25">
+                📁 Guardar en cajón
+              </button>
+              <button type="button" class="del-meal-btn text-xs text-rose-500 hover:underline px-1">Eliminar</button>
+            </div>
           `;
-          row.querySelector('button').onclick = () => {
+
+          row.querySelector('.save-meal-drawer-btn').onclick = () => {
+            const chosenDrawer = row.querySelector('.meal-drawer-select').value || profile.drawers[0] || 'Comidas';
+            profile.fixedDishes.push({
+              name: m.name,
+              drawer: chosenDrawer,
+              ingredients: '',
+              kcal: Number(m.kcal) || 0,
+              pro: Number(m.pro) || 0,
+              fat: Number(m.fat) || 0,
+              photo: m.photo || ''
+            });
+            saveState();
+            render();
+            const toast = document.getElementById('meals-saved-toast');
+            toast.textContent = `✓ Guardado "${m.name}" en "${chosenDrawer}"`;
+            clearTimeout(window.__mealToastTimer);
+            window.__mealToastTimer = setTimeout(() => { toast.textContent = ''; }, 3000);
+          };
+
+          row.querySelector('.del-meal-btn').onclick = () => {
             meals.splice(i, 1);
             saveState();
             render();
@@ -1670,6 +1993,16 @@
       saveState();
       render();
     };
+    document.getElementById('today-btn').onclick = () => {
+      const now = new Date();
+      const today = todayStr();
+      state.date = today;
+      state.detailDate = today;
+      state.viewYear = now.getFullYear();
+      state.viewMonth = now.getMonth();
+      saveState();
+      render();
+    };
 
     ['registro', 'despensa', 'dashboard', 'consejos'].forEach(st => {
       document.getElementById(`subtab-${st}`).onclick = () => {
@@ -1685,7 +2018,6 @@
       render();
     };
 
-    // Acciones del panel de detalle del calendario
     document.getElementById('detail-close-btn').onclick = () => {
       state.showDetailPanel = false;
       saveState();
@@ -1700,7 +2032,7 @@
       document.getElementById('analyzer-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    // Multi-foto y cálculo de comidas (primero local con despensa; si no, Gemini)
+    // Multi-foto y cálculo de comidas
     document.getElementById('camera-input').onchange = async (e) => {
       await handleSelectedMealFiles(e.target.files);
       e.target.value = '';
@@ -1749,7 +2081,7 @@
         document.getElementById('preview-pro').value = Math.round(Number(result.pro) || 0);
         document.getElementById('preview-fat').value = Math.round(Number(result.fat) || 0);
         previewEl.classList.remove('hidden');
-        statusEl.textContent = 'Estimación lista. Puedes afinarla, editarla o añadirla.';
+        statusEl.textContent = 'Estimación lista. Puedes afinarla, editarla, guardarla en un cajón o añadirla.';
       } catch (err) {
         statusEl.textContent = `Error: ${err.message}`;
       }
@@ -1783,14 +2115,15 @@
       }
     };
 
-    document.getElementById('add-preview-btn').onclick = () => {
+    document.getElementById('add-preview-btn').onclick = async () => {
       const profile = getCurrentProfile();
       const name = document.getElementById('preview-name').value.trim() || 'Comida';
       const kcal = Number(document.getElementById('preview-kcal').value) || 0;
       const pro = Number(document.getElementById('preview-pro').value) || 0;
       const fat = Number(document.getElementById('preview-fat').value) || 0;
+      const photo = attachedPhotos.length ? await compressDataUrl(attachedPhotos[0].dataUrl, 480, 0.72) : '';
 
-      profile.mealsByDate[state.date].push({ id: Date.now(), name, kcal, pro, fat });
+      profile.mealsByDate[state.date].push({ id: Date.now(), name, kcal, pro, fat, photo });
       document.getElementById('ai-preview').classList.add('hidden');
       document.getElementById('meal-prompt').value = '';
       document.getElementById('refine-input').value = '';
@@ -1800,20 +2133,45 @@
       render();
     };
 
-    document.getElementById('save-as-fixed-btn').onclick = () => {
+    document.getElementById('save-as-fixed-btn').onclick = async () => {
       const profile = getCurrentProfile();
       const name = document.getElementById('preview-name').value.trim() || 'Plato guardado';
       const kcal = Number(document.getElementById('preview-kcal').value) || 0;
       const pro = Number(document.getElementById('preview-pro').value) || 0;
       const fat = Number(document.getElementById('preview-fat').value) || 0;
-      const targetDrawer = state.selectedDrawer !== 'ALL' ? state.selectedDrawer : (profile.drawers[0] || 'Comidas');
-      profile.fixedDishes.push({ name, drawer: targetDrawer, ingredients: lastAiContext || '', kcal, pro, fat });
+      const targetDrawer = document.getElementById('preview-drawer-select').value || profile.drawers[0] || 'Comidas';
+      const photo = attachedPhotos.length ? await compressDataUrl(attachedPhotos[0].dataUrl, 480, 0.72) : '';
+
+      profile.fixedDishes.push({
+        name,
+        drawer: targetDrawer,
+        ingredients: lastAiContext || '',
+        kcal,
+        pro,
+        fat,
+        photo
+      });
       saveState();
       render();
-      document.getElementById('ai-status').textContent = `Guardado "${name}" en el cajón "${targetDrawer}".`;
+      document.getElementById('ai-status').textContent = `✓ Guardado "${name}" en el cajón "${targetDrawer}".`;
     };
 
-    // Cajones y platos fijos
+    // Cajones y platos fijos (con foto opcional y envío de foto a IA)
+    document.getElementById('fixed-camera-input').onchange = async (e) => {
+      if (e.target.files?.[0]) await handleFixedDishPhotoFile(e.target.files[0]);
+      e.target.value = '';
+    };
+    document.getElementById('fixed-gallery-input').onchange = async (e) => {
+      if (e.target.files?.[0]) await handleFixedDishPhotoFile(e.target.files[0]);
+      e.target.value = '';
+    };
+    document.getElementById('remove-fixed-photo-btn').onclick = () => {
+      fixedDishPhoto = null;
+      document.getElementById('fixed-camera-input').value = '';
+      document.getElementById('fixed-gallery-input').value = '';
+      renderFixedDishPhotoPreview();
+    };
+
     document.getElementById('toggle-drawer-form').onclick = () => {
       document.getElementById('drawer-form').classList.toggle('hidden');
     };
@@ -1838,6 +2196,7 @@
       const isHidden = form.classList.contains('hidden');
       if (isHidden) {
         editingFixedIndex = null;
+        fixedDishPhoto = null;
         document.getElementById('fixed-form-title').textContent = 'Nuevo plato fijo';
         document.getElementById('fixed-name').value = '';
         document.getElementById('fixed-ingredients').value = '';
@@ -1845,6 +2204,7 @@
         document.getElementById('fixed-pro').value = '';
         document.getElementById('fixed-fat').value = '';
         document.getElementById('fixed-ai-msg').textContent = '';
+        renderFixedDishPhotoPreview();
         const profile = getCurrentProfile();
         if (state.selectedDrawer !== 'ALL' && profile.drawers.includes(state.selectedDrawer)) {
           document.getElementById('fixed-drawer-select').value = state.selectedDrawer;
@@ -1861,16 +2221,20 @@
       const name = document.getElementById('fixed-name').value.trim();
       const ing = document.getElementById('fixed-ingredients').value.trim();
       const msgEl = document.getElementById('fixed-ai-msg');
-      if (!ing && !name) {
-        msgEl.textContent = 'Escribe los ingredientes o el nombre primero.';
+      if (!ing && !name && !fixedDishPhoto) {
+        msgEl.textContent = 'Escribe los ingredientes, el nombre o adjunta una foto primero.';
         return;
       }
-      msgEl.textContent = 'Calculando receta...';
+      msgEl.textContent = 'Calculando macros...';
       try {
         const res = await callGemini({
-          prompt: `Calcula kcal, proteína (g) y grasas (g) totales de esta receta/plato usando cantidades estándar claras si falta algún matiz.${getPantryContextText()} Plato: "${name} - ${ing}". Responde SOLO con JSON válido: {"kcal": number, "pro": number, "fat": number}.`,
+          prompt: `Calcula kcal, proteína (g) y grasas (g) totales de esta receta/plato usando la foto adjunta (si la hay) y cantidades estándar claras si falta algún matiz.${getPantryContextText()} Plato: "${name || 'Plato en foto'} - ${ing}". Responde SOLO con JSON válido: {"name": string, "kcal": number, "pro": number, "fat": number}.`,
+          images: fixedDishPhoto ? [fixedDishPhoto] : [],
           jsonMode: true
         });
+        if (!name && res.name) {
+          document.getElementById('fixed-name').value = res.name;
+        }
         document.getElementById('fixed-kcal').value = Math.round(Number(res.kcal) || 0);
         document.getElementById('fixed-pro').value = Math.round(Number(res.pro) || 0);
         document.getElementById('fixed-fat').value = Math.round(Number(res.fat) || 0);
@@ -1889,8 +2253,9 @@
       const kcal = Number(document.getElementById('fixed-kcal').value) || 0;
       const pro = Number(document.getElementById('fixed-pro').value) || 0;
       const fat = Number(document.getElementById('fixed-fat').value) || 0;
+      const photo = fixedDishPhoto?.dataUrl || '';
 
-      const dishData = { name, drawer, ingredients, kcal, pro, fat };
+      const dishData = { name, drawer, ingredients, kcal, pro, fat, photo };
       if (editingFixedIndex !== null && profile.fixedDishes[editingFixedIndex]) {
         profile.fixedDishes[editingFixedIndex] = dishData;
       } else {
@@ -1902,7 +2267,7 @@
       render();
     };
 
-    // Subpestaña Despensa: fotos, notas, guardado directo o vía IA, importar/exportar
+    // Subpestaña Despensa
     document.getElementById('pantry-photo-input').onchange = async (e) => {
       const files = e.target.files;
       if (!files || !files.length) return;
@@ -2049,7 +2414,7 @@
       reader.readAsText(file);
     };
 
-    // Navegación mensual del Dashboard
+    // Dashboard mensual
     document.getElementById('prev-month-btn').onclick = () => {
       state.viewMonth -= 1;
       if (state.viewMonth < 0) {
@@ -2071,16 +2436,23 @@
     };
 
     document.getElementById('clear-demo-btn').onclick = () => {
-      const profile = getCurrentProfile();
-      const prefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}-`;
-      Object.keys(profile.mealsByDate).forEach(k => {
-        if (k.startsWith(prefix)) delete profile.mealsByDate[k];
-      });
-      saveState();
-      render();
+      const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      openConfirmModal(
+        `¿Limpiar ${monthNames[state.viewMonth]} ${state.viewYear}?`,
+        `Se borrarán todos los registros de comidas de ${state.activeProfile} en ese mes.`,
+        () => {
+          const profile = getCurrentProfile();
+          const prefix = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, '0')}-`;
+          Object.keys(profile.mealsByDate).forEach(k => {
+            if (k.startsWith(prefix)) delete profile.mealsByDate[k];
+          });
+          saveState();
+          render();
+        }
+      );
     };
 
-    // Plan de ajuste con IA dentro de Consejos
+    // Consejos IA
     document.getElementById('ai-coach-btn').onclick = async () => {
       const profile = getCurrentProfile();
       const meals = profile.mealsByDate[state.date] || [];
@@ -2134,7 +2506,7 @@ Dame en texto breve y claro (máximo 4 puntos concretos):
       }
     };
 
-    // Modal de Ajustes
+    // Modal de Ajustes y copia de seguridad JSON completa
     const modal = document.getElementById('settings-modal');
     document.getElementById('open-settings').onclick = () => {
       const profile = getCurrentProfile();
@@ -2144,6 +2516,7 @@ Dame en texto breve y claro (máximo 4 puntos concretos):
       document.getElementById('goal-pro-input').value = profile.goals.pro;
       document.getElementById('goal-fat-input').value = profile.goals.fat;
       document.getElementById('test-key-result').classList.add('hidden');
+      document.getElementById('backup-status-msg').textContent = '';
       renderKeyStatus();
       modal.classList.remove('hidden');
     };
@@ -2187,50 +2560,78 @@ Dame en texto breve y claro (máximo 4 puntos concretos):
       modal.classList.add('hidden');
     };
 
-    // Exportar / Importar JSON completo
+    // Exporta el estado completo incluyendo perfiles, historial mealsByDate, cajones, platos fijos con foto y despensa compartida
     document.getElementById('export-json-btn').onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `nutriduo-backup-${todayStr()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      try {
+        state.profiles.Raul.pantry = [...state.sharedPantry];
+        state.profiles.Elena.pantry = [...state.sharedPantry];
+        const fullBackup = {
+          version: 'nutriduo-full-v13',
+          exportedAt: new Date().toISOString(),
+          activeProfile: state.activeProfile,
+          date: state.date,
+          detailDate: state.detailDate,
+          showDetailPanel: state.showDetailPanel,
+          viewYear: state.viewYear,
+          viewMonth: state.viewMonth,
+          selectedDrawer: state.selectedDrawer,
+          darkMode: state.darkMode,
+          sharedPantry: state.sharedPantry,
+          profiles: {
+            Raul: {
+              ...state.profiles.Raul,
+              mealsByDate: normalizeMealsByDate(state.profiles.Raul.mealsByDate)
+            },
+            Elena: {
+              ...state.profiles.Elena,
+              mealsByDate: normalizeMealsByDate(state.profiles.Elena.mealsByDate)
+            }
+          }
+        };
+
+        const blob = new Blob([JSON.stringify(fullBackup, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `nutriduo-backup-${todayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        document.getElementById('backup-status-msg').textContent = '✓ Copia completa (calendario, comidas, cajones con fotos y despensa) exportada.';
+      } catch (err) {
+        document.getElementById('backup-status-msg').textContent = `✕ Error al exportar: ${err.message}`;
+      }
     };
 
+    // Importa el estado completo preservando datos y ajustando la fecha activa al día de hoy
     document.getElementById('import-json-input').onchange = (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      const statusMsg = document.getElementById('backup-status-msg');
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const imported = JSON.parse(String(reader.result || '{}'));
-          if (imported.profiles) {
-            const raul = normalizeProfile(imported.profiles.Raul, state.profiles.Raul);
-            const elena = normalizeProfile(imported.profiles.Elena, state.profiles.Elena);
-            const shared = mergeUniquePantry(
-              normalizePantryList(imported.sharedPantry),
-              mergeUniquePantry(raul.pantry, elena.pantry)
-            );
-            state = {
-              ...state,
-              ...imported,
-              sharedPantry: shared,
-              profiles: { Raul: raul, Elena: elena }
-            };
-            saveState();
-            render();
+          if (!imported || !imported.profiles || typeof imported.profiles !== 'object') {
+            statusMsg.textContent = '✕ El archivo JSON no contiene una copia válida de NutriDúo.';
+            e.target.value = '';
+            return;
           }
-        } catch {
-          const statusEl = document.getElementById('pantry-status');
-          if (statusEl) statusEl.textContent = 'El archivo JSON no es válido.';
+
+          state = buildStateFromRaw(imported, defaultState());
+          saveState();
+          render();
+          statusMsg.textContent = '✓ Copia restaurada correctamente (calendario, comidas, platos con foto y despensa).';
+        } catch (err) {
+          statusMsg.textContent = `✕ Error al importar JSON: ${err.message}`;
         }
         e.target.value = '';
       };
       reader.readAsText(file);
     };
 
-    // Arranque inicial
+    // Inicialización de la aplicación
     renderKeyStatus();
     render();
   </script>
